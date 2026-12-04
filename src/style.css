@@ -56,3 +56,6 @@
  .hero-cover-content>p{font-size:13px;line-height:1.55}
  .hero-cover .hero-actions{margin-top:20px}
 }
+
+.sign-form>label:not(.consent){display:block}
+.sign-form input:not([type=checkbox]){width:100%}

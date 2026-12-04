@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { createClient } from '@supabase/supabase-js';
 import './style.css';
@@ -9,7 +9,7 @@ const supabase = SUPABASE_URL && SUPABASE_KEY ? createClient(SUPABASE_URL, SUPAB
 const GOAL = 500;
 
 function formatPhone(value) {
-  const digits = value.replace(/\\D/g, '').slice(0, 11);
+  const digits = value.replace(/\D/g, '').slice(0, 11);
   if (digits.length <= 2) return digits;
   if (digits.length <= 7) return `(${digits.slice(0,2)}) ${digits.slice(2)}`;
   return `(${digits.slice(0,2)}) ${digits.slice(2,7)}-${digits.slice(7)}`;
@@ -45,7 +45,7 @@ function App() {
   async function submit(e) {
     e.preventDefault();
     setNotice({type:'',text:''});
-    const cleanPhone = phone.replace(/\\D/g, '');
+    const cleanPhone = phone.replace(/\D/g, '');
     if (name.trim().length < 3) return setNotice({type:'error',text:'Informe seu nome completo.'});
     if (cleanPhone.length < 10 || cleanPhone.length > 11) return setNotice({type:'error',text:'Informe um telefone válido com DDD.'});
     if (!consent) return setNotice({type:'error',text:'É necessário autorizar a publicação do seu nome na lista pública.'});

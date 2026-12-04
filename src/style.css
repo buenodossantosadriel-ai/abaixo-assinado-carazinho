@@ -36,3 +36,23 @@
  .cover-label{right:18px;top:17px;bottom:auto;font-size:8px}
 }
 @media print{.hero-cover{display:none}}
+
+
+/* Official petition text highlighted in the main cover */
+.petition-header{max-width:850px;margin:0 0 25px;padding:20px 22px;border-left:4px solid #9ee0b3;background:rgba(5,25,18,.58);border-radius:0 10px 10px 0;backdrop-filter:blur(3px)}
+.petition-header h2{font:800 clamp(17px,2.2vw,25px)/1.2 Manrope,sans-serif;letter-spacing:.015em;color:#fff;margin:0 0 11px}
+.petition-header p{font-size:clamp(12px,1.25vw,15px);line-height:1.55;color:#f2f7f3;margin:0 0 10px}
+.petition-header strong{display:block;color:#bce8c9;font-size:12px;letter-spacing:.06em}
+.hero-cover{height:auto;min-height:790px;max-height:none}
+.hero-cover-content{padding-top:48px;padding-bottom:48px}
+@media(max-width:760px){
+ .hero-cover{height:auto;min-height:0;max-height:none;align-items:flex-start}
+ .hero-cover-content{padding:54px 18px 44px}
+ .petition-header{padding:15px;margin-bottom:20px}
+ .petition-header h2{font-size:18px;line-height:1.25}
+ .petition-header p{font-size:12px;line-height:1.5}
+ .petition-header strong{font-size:11px}
+ .hero-cover h1{font-size:34px}
+ .hero-cover-content>p{font-size:13px;line-height:1.55}
+ .hero-cover .hero-actions{margin-top:20px}
+}

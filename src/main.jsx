@@ -19,6 +19,7 @@ function App() {
   const [signers, setSigners] = useState([]);
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
+  const [neighborhood, setNeighborhood] = useState('');
   const [consent, setConsent] = useState(false);
   const [loading, setLoading] = useState(true);
   const [sending, setSending] = useState(false);
@@ -49,6 +50,7 @@ function App() {
     const cleanPhone = phone.replace(/\D/g, '');
     if (name.trim().length < 3) return setNotice({type:'error',text:'Informe seu nome completo.'});
     if (cleanPhone.length < 10 || cleanPhone.length > 11) return setNotice({type:'error',text:'Informe um telefone válido com DDD.'});
+    if (neighborhood.trim().length < 2 || neighborhood.trim().length > 80) return setNotice({type:'error',text:'Informe seu bairro.'});
     if (!consent) return setNotice({type:'error',text:'É necessário autorizar a publicação do seu nome na lista pública.'});
     if (!supabase) return setNotice({type:'error',text:'O sistema de assinaturas ainda está sendo configurado.'});
     setSending(true);
@@ -56,14 +58,14 @@ function App() {
       const response = await fetch(`${SUPABASE_URL}/functions/v1/submit-signature`, {
         method: 'POST',
         headers: {'Content-Type':'application/json', 'apikey':SUPABASE_KEY},
-        body: JSON.stringify({full_name:name.trim(), phone:cleanPhone, website:''})
+        body: JSON.stringify({full_name:name.trim(), phone:cleanPhone, neighborhood:neighborhood.trim(), website:''})
       });
       const result = await response.json();
       if (!response.ok) throw new Error(result.error || 'Não foi possível registrar sua assinatura.');
       if (result.result === 'duplicate') {
         setNotice({type:'error',text:'Este telefone já foi utilizado para assinar. Obrigado pelo apoio!'});
       } else {
-        setName(''); setPhone(''); setConsent(false);
+        setName(''); setPhone(''); setNeighborhood(''); setConsent(false);
         setNotice({type:'success',text:'Sua assinatura foi registrada. Obrigado por apoiar Carazinho!'});
         await loadSigners();
       }
@@ -114,11 +116,12 @@ function App() {
       <section className="context-band"><div className="context-symbol">“</div><div><h2>A comunidade quer ser ouvida.</h2><p>Moradores relatam preocupação com dificuldades financeiras, atendimento e episódios que consideram graves. Esses relatos precisam ser apurados pelos canais competentes, com responsabilidade e respeito ao direito de defesa. Nosso pedido é por transparência, fiscalização e melhoria contínua.</p></div></section>
 
       <section className="petition section" id="assinar">
-        <div className="petition-intro"><div className="section-kicker">02 — FAÇA PARTE</div><h2>Sua assinatura fortalece essa voz.</h2><p>Leva menos de um minuto. Convide também seus familiares, amigos e vizinhos.</p><div className="privacy-note"><span>🔒</span><div><b>Privacidade respeitada</b><small>Pedimos nome e telefone apenas para validar a assinatura e evitar duplicidades. O telefone não é armazenado em texto nem exibido na lista pública.</small></div></div></div>
+        <div className="petition-intro"><div className="section-kicker">02 — FAÇA PARTE</div><h2>Sua assinatura fortalece essa voz.</h2><p>Leva menos de um minuto. Convide também seus familiares, amigos e vizinhos.</p><div className="privacy-note"><span>🔒</span><div><b>Privacidade respeitada</b><small>Pedimos nome, telefone e bairro para registrar a participação e evitar duplicidades. O telefone não é armazenado em texto nem exibido na lista pública. O bairro também não será exibido.</small></div></div></div>
         <form className="sign-form" onSubmit={submit}>
           <div className="form-heading"><span>ASSINE O ABAIXO-ASSINADO</span><b>É gratuito e aberto à comunidade.</b></div>
           <label>Nome completo<input value={name} onChange={e=>setName(e.target.value)} placeholder="Digite seu nome completo" maxLength="120" autoComplete="name" required /></label>
           <label>Telefone com DDD<input value={phone} onChange={e=>setPhone(formatPhone(e.target.value))} placeholder="(54) 99999-9999" inputMode="tel" autoComplete="tel" required /></label>
+          <label>Bairro<input value={neighborhood} onChange={e=>setNeighborhood(e.target.value)} placeholder="Digite seu bairro" maxLength="80" autoComplete="address-level3" required /></label>
           <label className="consent"><input type="checkbox" checked={consent} onChange={e=>setConsent(e.target.checked)}/><span>Autorizo a exibição do meu <b>nome completo</b> na lista pública de apoiadores. Li e concordo com o aviso de privacidade.</span></label>
           {notice.text && <div className={'notice '+notice.type} role="status">{notice.text}</div>}
           <button className="submit-btn" type="submit" disabled={sending}>{sending ? 'Registrando...' : 'Confirmar minha assinatura  →'}</button>
@@ -135,7 +138,7 @@ function App() {
 
       <section className="delivery-note"><div className="delivery-icon">✉</div><div><h3>Destino desta mobilização</h3><p>O abaixo-assinado será organizado para apresentação ao vereador <b>Adriel Lopes Machado</b>, presidente da Câmara Municipal de Carazinho, como pedido de encaminhamento e debate da proposta, respeitando as competências legais e a autonomia jurídica da instituição hospitalar.</p></div></section>
     </main>
-    <footer><a className="brand footer-brand" href="#inicio"><span className="brand-mark">+</span><span>CARAZINHO <b>PELO SEU HOSPITAL</b></span></a><p>Uma iniciativa de mobilização cidadã. A saúde é um direito de todos.</p><div className="footer-links"><a href="#proposta">A proposta</a><a href="#assinar">Assinar</a><a href="#privacidade" onClick={e=>{e.preventDefault();document.getElementById('privacy-modal').showModal()}}>Privacidade</a></div><dialog id="privacy-modal" className="privacy-modal"><button className="modal-close" onClick={()=>document.getElementById('privacy-modal').close()}>×</button><h2>Aviso de privacidade</h2><p>Este abaixo-assinado solicita nome completo e telefone com DDD. O telefone é transformado em um código criptográfico para ajudar a impedir assinaturas duplicadas; o número original não é guardado no banco de dados. A lista pública exibe somente o nome, mediante autorização expressa no formulário.</p><p>Os dados são utilizados para registrar e contabilizar o apoio a esta mobilização. Você pode solicitar correção ou exclusão dos seus dados pelo canal de contato do responsável pela iniciativa. A publicação do nome depende do consentimento assinalado no formulário.</p><button className="submit-btn" onClick={()=>document.getElementById('privacy-modal').close()}>Fechar</button></dialog><div className="copyright">© {new Date().getFullYear()} · Carazinho, Rio Grande do Sul</div></footer>
+    <footer><a className="brand footer-brand" href="#inicio"><span className="brand-mark">+</span><span>CARAZINHO <b>PELO SEU HOSPITAL</b></span></a><p>Uma iniciativa de mobilização cidadã. A saúde é um direito de todos.</p><div className="footer-links"><a href="#proposta">A proposta</a><a href="#assinar">Assinar</a><a href="#privacidade" onClick={e=>{e.preventDefault();document.getElementById('privacy-modal').showModal()}}>Privacidade</a></div><dialog id="privacy-modal" className="privacy-modal"><button className="modal-close" onClick={()=>document.getElementById('privacy-modal').close()}>×</button><h2>Aviso de privacidade</h2><p>Este abaixo-assinado solicita nome completo, telefone com DDD e bairro. O telefone é transformado em um código criptográfico para ajudar a impedir assinaturas duplicadas; o número original não é guardado no banco de dados. O bairro é usado para registro da participação comunitária e não é exibido publicamente. A lista pública exibe somente o nome, mediante autorização expressa no formulário.</p><p>Os dados são utilizados para registrar e contabilizar o apoio a esta mobilização. Você pode solicitar correção ou exclusão dos seus dados pelo canal de contato do responsável pela iniciativa. A publicação do nome depende do consentimento assinalado no formulário.</p><button className="submit-btn" onClick={()=>document.getElementById('privacy-modal').close()}>Fechar</button></dialog><div className="copyright">© {new Date().getFullYear()} · Carazinho, Rio Grande do Sul</div></footer>
   </div>;
 }
 createRoot(document.getElementById('root')).render(<App />);

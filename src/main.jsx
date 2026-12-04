@@ -8,12 +8,6 @@ const SUPABASE_KEY = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
 const supabase = SUPABASE_URL && SUPABASE_KEY ? createClient(SUPABASE_URL, SUPABASE_KEY) : null;
 const GOAL = 500;
 
-async function digestPhone(value) {
-  const normalized = value.replace(/\\D/g, '');
-  const bytes = new TextEncoder().encode(normalized);
-  const hash = await crypto.subtle.digest('SHA-256', bytes);
-  return Array.from(new Uint8Array(hash), b => b.toString(16).padStart(2, '0')).join('');
-}
 function formatPhone(value) {
   const digits = value.replace(/\\D/g, '').slice(0, 11);
   if (digits.length <= 2) return digits;
@@ -58,10 +52,14 @@ function App() {
     if (!supabase) return setNotice({type:'error',text:'O sistema de assinaturas ainda está sendo configurado.'});
     setSending(true);
     try {
-      const phoneDigest = await digestPhone(cleanPhone);
-      const {data, error} = await supabase.rpc('submit_petition_signature', {p_full_name:name.trim(), p_phone_digest:phoneDigest});
-      if (error) throw error;
-      if (data === 'duplicate') {
+      const response = await fetch(`${SUPABASE_URL}/functions/v1/submit-signature`, {
+        method: 'POST',
+        headers: {'Content-Type':'application/json', 'apikey':SUPABASE_KEY},
+        body: JSON.stringify({full_name:name.trim(), phone:cleanPhone, website:''})
+      });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error || 'Não foi possível registrar sua assinatura.');
+      if (result.result === 'duplicate') {
         setNotice({type:'error',text:'Este telefone já foi utilizado para assinar. Obrigado pelo apoio!'});
       } else {
         setName(''); setPhone(''); setConsent(false);

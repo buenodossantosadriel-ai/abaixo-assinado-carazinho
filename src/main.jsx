@@ -1,0 +1,135 @@
+import React, { useEffect, useMemo, useState } from 'react';
+import { createRoot } from 'react-dom/client';
+import { createClient } from '@supabase/supabase-js';
+import './style.css';
+
+const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL;
+const SUPABASE_KEY = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
+const supabase = SUPABASE_URL && SUPABASE_KEY ? createClient(SUPABASE_URL, SUPABASE_KEY) : null;
+const GOAL = 500;
+
+async function digestPhone(value) {
+  const normalized = value.replace(/\\D/g, '');
+  const bytes = new TextEncoder().encode(normalized);
+  const hash = await crypto.subtle.digest('SHA-256', bytes);
+  return Array.from(new Uint8Array(hash), b => b.toString(16).padStart(2, '0')).join('');
+}
+function formatPhone(value) {
+  const digits = value.replace(/\\D/g, '').slice(0, 11);
+  if (digits.length <= 2) return digits;
+  if (digits.length <= 7) return `(${digits.slice(0,2)}) ${digits.slice(2)}`;
+  return `(${digits.slice(0,2)}) ${digits.slice(2,7)}-${digits.slice(7)}`;
+}
+function App() {
+  const [signers, setSigners] = useState([]);
+  const [name, setName] = useState('');
+  const [phone, setPhone] = useState('');
+  const [consent, setConsent] = useState(false);
+  const [loading, setLoading] = useState(true);
+  const [sending, setSending] = useState(false);
+  const [notice, setNotice] = useState({type:'', text:''});
+  const [showAll, setShowAll] = useState(false);
+
+  async function loadSigners() {
+    if (!supabase) { setLoading(false); return; }
+    const { data, error } = await supabase.from('petition_signatures').select('id, full_name, created_at').order('created_at', {ascending:false});
+    if (!error) setSigners(data || []);
+    setLoading(false);
+  }
+  useEffect(() => {
+    loadSigners();
+    if (!supabase) return;
+    const channel = supabase.channel('petition-signatures')
+      .on('postgres_changes', {event:'*', schema:'public', table:'petition_signatures'}, loadSigners)
+      .subscribe();
+    return () => { supabase.removeChannel(channel); };
+  }, []);
+
+  const progress = Math.min((signers.length / GOAL) * 100, 100);
+  const visibleSigners = showAll ? signers : signers.slice(0, 8);
+  const shareText = 'Eu apoio uma gestão hospitalar mais transparente, participativa e comprometida com a qualidade do atendimento em Carazinho. Assine e compartilhe:';
+  async function submit(e) {
+    e.preventDefault();
+    setNotice({type:'',text:''});
+    const cleanPhone = phone.replace(/\\D/g, '');
+    if (name.trim().length < 3) return setNotice({type:'error',text:'Informe seu nome completo.'});
+    if (cleanPhone.length < 10 || cleanPhone.length > 11) return setNotice({type:'error',text:'Informe um telefone válido com DDD.'});
+    if (!consent) return setNotice({type:'error',text:'É necessário autorizar a publicação do seu nome na lista pública.'});
+    if (!supabase) return setNotice({type:'error',text:'O sistema de assinaturas ainda está sendo configurado.'});
+    setSending(true);
+    try {
+      const phoneDigest = await digestPhone(cleanPhone);
+      const {data, error} = await supabase.rpc('submit_petition_signature', {p_full_name:name.trim(), p_phone_digest:phoneDigest});
+      if (error) throw error;
+      if (data === 'duplicate') {
+        setNotice({type:'error',text:'Este telefone já foi utilizado para assinar. Obrigado pelo apoio!'});
+      } else {
+        setName(''); setPhone(''); setConsent(false);
+        setNotice({type:'success',text:'Sua assinatura foi registrada. Obrigado por apoiar Carazinho!'});
+        await loadSigners();
+      }
+    } catch (err) {
+      setNotice({type:'error',text:err.message || 'Não foi possível registrar sua assinatura. Tente novamente.'});
+    } finally { setSending(false); }
+  }
+
+  return <div className="site-shell">
+    <header className="topbar"><a className="brand" href="#inicio"><span className="brand-mark">+</span><span>CARAZINHO <b>PELO SEU HOSPITAL</b></span></a><a className="nav-cta" href="#assinar">Assinar agora <span>↗</span></a></header>
+    <main>
+      <section className="hero" id="inicio">
+        <div className="hero-copy">
+          <div className="eyebrow"><span className="pulse"></span> MOBILIZAÇÃO CIDADÃ · CARAZINHO/RS</div>
+          <h1>O hospital é de todos.<br/><em>A participação também.</em></h1>
+          <p className="hero-lead">Queremos transparência, responsabilidade e uma gestão hospitalar que escute a comunidade de Carazinho.</p>
+          <div className="hero-actions"><a className="primary-btn" href="#assinar">✍️ Quero assinar <span>→</span></a><a className="text-link" href="#proposta">Conheça a proposta ↓</a></div>
+          <div className="trust-line"><span>✓</span> Seu telefone não será exibido publicamente.</div>
+        </div>
+        <div className="hero-art" aria-label="Ilustração de cuidado e saúde"><div className="art-orbit orbit-one"></div><div className="art-orbit orbit-two"></div><div className="art-card"><div className="cross">+</div><div className="art-heart">♡</div><div className="art-caption">CUIDAR É UM<br/><b>COMPROMISSO COLETIVO</b></div></div><div className="art-dot dot-a"></div><div className="art-dot dot-b"></div><div className="art-stamp">CARAZINHO<br/><b>RS · BRASIL</b></div></div>
+      </section>
+
+      <section className="progress-section">
+        <div className="progress-top"><div><span className="eyebrow dark">NOSSA PRIMEIRA CONQUISTA</span><h2>500 vozes por um hospital melhor.</h2></div><div className="counter"><strong>{signers.length}</strong><span>assinaturas</span></div></div>
+        <div className="progress-track"><div className="progress-fill" style={{width:progress+'%'}}></div></div>
+        <div className="progress-bottom"><span>{Math.max(0,GOAL-signers.length)} para alcançar a meta inicial</span><b>{Math.round(progress)}% da meta</b></div>
+      </section>
+
+      <section className="proposal section" id="proposta">
+        <div className="section-kicker">01 — O QUE ESTAMOS PEDINDO</div>
+        <div className="proposal-grid"><div><h2>Uma gestão aberta à comunidade e comprometida com resultados.</h2><p className="muted">A saúde precisa de diálogo, fiscalização e compromisso público. Esta mobilização busca levar uma proposta de debate à Câmara Municipal.</p></div>
+          <div className="proposal-items">
+            <article><span className="item-icon">◎</span><div><h3>Chamamento público</h3><p>Critérios claros para que entidades habilitadas, organizações sem fins lucrativos, instituições comunitárias e religiosas possam apresentar propostas de gestão, quando juridicamente cabível.</p></div></article>
+            <article><span className="item-icon">◷</span><div><h3>Gestão com prazo e avaliação</h3><p>Debater um período de até quatro anos, com metas, indicadores, avaliação periódica e possibilidade de substituição conforme regras legais e contratuais.</p></div></article>
+            <article><span className="item-icon">▤</span><div><h3>Transparência e prestação de contas</h3><p>Divulgação de resultados, receitas, despesas, contratos e indicadores de atendimento, respeitando a legislação e os dados protegidos.</p></div></article>
+            <article><span className="item-icon">♡</span><div><h3>Escuta da população</h3><p>Participação social para acompanhar a qualidade do atendimento e contribuir com melhorias contínuas.</p></div></article>
+          </div>
+        </div>
+      </section>
+
+      <section className="context-band"><div className="context-symbol">“</div><div><h2>A comunidade quer ser ouvida.</h2><p>Moradores relatam preocupação com dificuldades financeiras, atendimento e episódios que consideram graves. Esses relatos precisam ser apurados pelos canais competentes, com responsabilidade e respeito ao direito de defesa. Nosso pedido é por transparência, fiscalização e melhoria contínua.</p></div></section>
+
+      <section className="petition section" id="assinar">
+        <div className="petition-intro"><div className="section-kicker">02 — FAÇA PARTE</div><h2>Sua assinatura fortalece essa voz.</h2><p>Leva menos de um minuto. Convide também seus familiares, amigos e vizinhos.</p><div className="privacy-note"><span>🔒</span><div><b>Privacidade respeitada</b><small>Pedimos nome e telefone apenas para validar a assinatura e evitar duplicidades. O telefone não é armazenado em texto nem exibido na lista pública.</small></div></div></div>
+        <form className="sign-form" onSubmit={submit}>
+          <div className="form-heading"><span>ASSINE O ABAIXO-ASSINADO</span><b>É gratuito e aberto à comunidade.</b></div>
+          <label>Nome completo<input value={name} onChange={e=>setName(e.target.value)} placeholder="Digite seu nome completo" maxLength="120" autoComplete="name" required /></label>
+          <label>Telefone com DDD<input value={phone} onChange={e=>setPhone(formatPhone(e.target.value))} placeholder="(54) 99999-9999" inputMode="tel" autoComplete="tel" required /></label>
+          <label className="consent"><input type="checkbox" checked={consent} onChange={e=>setConsent(e.target.checked)}/><span>Autorizo a exibição do meu <b>nome completo</b> na lista pública de apoiadores. Li e concordo com o aviso de privacidade.</span></label>
+          {notice.text && <div className={'notice '+notice.type} role="status">{notice.text}</div>}
+          <button className="submit-btn" type="submit" disabled={sending}>{sending ? 'Registrando...' : 'Confirmar minha assinatura  →'}</button>
+          <small className="form-foot">Seus dados são tratados somente para esta mobilização. O telefone não aparece publicamente.</small>
+        </form>
+      </section>
+
+      <section className="signers-section section">
+        <div className="signers-head"><div><div className="section-kicker">03 — QUEM JÁ APOIA</div><h2>Uma comunidade, uma causa.</h2></div><div className="signers-total">{signers.length} <span>pessoas</span></div></div>
+        {loading ? <p className="muted">Carregando apoiadores...</p> : signers.length === 0 ? <div className="empty-state">Sua assinatura pode ser uma das primeiras. 💚</div> : <><div className="signer-grid">{visibleSigners.map((s,i)=><div className="signer" key={s.id}><span className="signer-check">✓</span><span>{s.full_name}</span><small>APOIADOR(A)</small></div>)}</div>{signers.length>8 && <button className="show-more" onClick={()=>setShowAll(!showAll)}>{showAll?'Mostrar menos':'Ver todos os apoiadores ↓'}</button>}</>}
+      </section>
+
+      <section className="share-banner"><div><span className="section-kicker">A MOBILIZAÇÃO PRECISA DE VOCÊ</span><h2>Compartilhe. Convide. Fortaleça.</h2><p>Quanto mais pessoas participarem, mais forte será o pedido por transparência e melhorias.</p></div><a href={'https://wa.me/?text='+encodeURIComponent(shareText+' '+(typeof window!=='undefined'?window.location.href:''))} target="_blank" rel="noreferrer" className="whatsapp-btn">Compartilhar no WhatsApp ↗</a></section>
+
+      <section className="delivery-note"><div className="delivery-icon">✉</div><div><h3>Destino desta mobilização</h3><p>O abaixo-assinado será organizado para apresentação ao vereador <b>Adriel Lopes Machado</b>, presidente da Câmara Municipal de Carazinho, como pedido de encaminhamento e debate da proposta, respeitando as competências legais e a autonomia jurídica da instituição hospitalar.</p></div></section>
+    </main>
+    <footer><a className="brand footer-brand" href="#inicio"><span className="brand-mark">+</span><span>CARAZINHO <b>PELO SEU HOSPITAL</b></span></a><p>Uma iniciativa de mobilização cidadã. A saúde é um direito de todos.</p><div className="footer-links"><a href="#proposta">A proposta</a><a href="#assinar">Assinar</a><a href="#privacidade" onClick={e=>{e.preventDefault();document.getElementById('privacy-modal').showModal()}}>Privacidade</a></div><dialog id="privacy-modal" className="privacy-modal"><button className="modal-close" onClick={()=>document.getElementById('privacy-modal').close()}>×</button><h2>Aviso de privacidade</h2><p>Este abaixo-assinado solicita nome completo e telefone com DDD. O telefone é transformado em um código criptográfico para ajudar a impedir assinaturas duplicadas; o número original não é guardado no banco de dados. A lista pública exibe somente o nome, mediante autorização expressa no formulário.</p><p>Os dados são utilizados para registrar e contabilizar o apoio a esta mobilização. Você pode solicitar correção ou exclusão dos seus dados pelo canal de contato do responsável pela iniciativa. A publicação do nome depende do consentimento assinalado no formulário.</p><button className="submit-btn" onClick={()=>document.getElementById('privacy-modal').close()}>Fechar</button></dialog><div className="copyright">© {new Date().getFullYear()} · Carazinho, Rio Grande do Sul</div></footer>
+  </div>;
+}
+createRoot(document.getElementById('root')).render(<App />);

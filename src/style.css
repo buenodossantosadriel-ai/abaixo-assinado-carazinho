@@ -11,3 +11,28 @@
   .signer{break-inside:avoid;border-color:#ddd}footer{padding:20px 0}
 }
 @media(max-width:760px){.signers-tools{align-items:flex-end;flex-direction:column;gap:9px}.print-button{font-size:10px;padding:9px 10px}}
+
+/* Large hospital photo cover */
+.hero-cover{position:relative;width:100%;height:min(690px,76vw);min-height:500px;max-height:760px;overflow:hidden;background:#17382d;display:flex;align-items:center}
+.hero-cover-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 42%}
+.hero-cover-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,31,24,.88) 0%,rgba(8,31,24,.68) 43%,rgba(8,31,24,.12) 100%),linear-gradient(0deg,rgba(7,26,20,.35),transparent 38%)}
+.hero-cover-content{position:relative;z-index:1;width:min(1124px,100%);margin:0 auto;padding:70px 28px;color:#fff}
+.hero-cover .eyebrow{color:#c4e8ce}
+.hero-cover h1{font:800 clamp(42px,5.5vw,70px)/1.08 Manrope,sans-serif;letter-spacing:-.055em;margin:25px 0 20px;color:#fff}
+.hero-cover h1 em{font-style:normal;color:#9ee0b3}
+.hero-cover-content>p{font-size:17px;line-height:1.7;color:#edf5ef;max-width:530px}
+.hero-cover .trust-line{color:#e2eee5}
+.cover-text-link{font-size:13px;font-weight:700;color:#fff}
+.cover-label{position:absolute;z-index:1;right:28px;bottom:25px;color:#fff;font-size:9px;letter-spacing:.18em;text-shadow:0 1px 8px #000}
+@media(max-width:760px){
+ .hero-cover{height:590px;min-height:590px;max-height:none;align-items:flex-end}
+ .hero-cover-image{object-position:center center}
+ .hero-cover-shade{background:linear-gradient(0deg,rgba(7,27,20,.92) 0%,rgba(7,27,20,.68) 48%,rgba(7,27,20,.08) 100%)}
+ .hero-cover-content{padding:45px 22px 52px}
+ .hero-cover h1{font-size:40px;margin:20px 0 14px}
+ .hero-cover-content>p{font-size:14px}
+ .hero-cover .hero-actions{gap:16px;flex-wrap:wrap}
+ .hero-cover .primary-btn{padding:14px 16px}
+ .cover-label{right:18px;top:17px;bottom:auto;font-size:8px}
+}
+@media print{.hero-cover{display:none}}

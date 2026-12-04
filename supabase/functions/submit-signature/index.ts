@@ -22,11 +22,13 @@ Deno.serve(async (req: Request) => {
     const body = await req.json();
     const fullName = typeof body.full_name === "string" ? body.full_name.trim() : "";
     const phone = typeof body.phone === "string" ? body.phone.replace(/\D/g, "") : "";
+    const neighborhood = typeof body.neighborhood === "string" ? body.neighborhood.trim() : "";
     const honeypot = typeof body.website === "string" ? body.website : "";
 
     if (honeypot) return json({ ok: true, result: "created" });
     if (fullName.length < 3 || fullName.length > 120) return json({ error: "Informe seu nome completo." }, 400);
     if (phone.length < 10 || phone.length > 11) return json({ error: "Informe um telefone válido com DDD." }, 400);
+    if (neighborhood.length < 2 || neighborhood.length > 80) return json({ error: "Informe seu bairro." }, 400);
 
     const secretKeys = JSON.parse(Deno.env.get("SUPABASE_SECRET_KEYS") ?? "{}");
     const secretKey = secretKeys.default;
@@ -43,7 +45,7 @@ Deno.serve(async (req: Request) => {
     const admin = createClient(supabaseUrl, secretKey, {
       auth: { autoRefreshToken: false, persistSession: false },
     });
-    const { error } = await admin.from("petition_signatures").insert({ full_name: fullName, phone_digest: phoneDigest });
+    const { error } = await admin.from("petition_signatures").insert({ full_name: fullName, phone_digest: phoneDigest, neighborhood });
     if (error?.code === "23505") return json({ ok: true, result: "duplicate" });
     if (error) {
       console.error("Signature insert failed:", error.code);

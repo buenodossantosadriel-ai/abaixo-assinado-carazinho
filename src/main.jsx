@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { createClient } from '@supabase/supabase-js';
 import './style.css';
+import hccCover from '../hcc.jpg';
 
 const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL;
 const SUPABASE_KEY = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
@@ -74,15 +75,17 @@ function App() {
   return <div className="site-shell">
     <header className="topbar"><a className="brand" href="#inicio"><span className="brand-mark">+</span><span>CARAZINHO <b>PELO SEU HOSPITAL</b></span></a><a className="nav-cta" href="#assinar">Assinar agora <span>↗</span></a></header>
     <main>
-      <section className="hero" id="inicio">
-        <div className="hero-copy">
+      <section className="hero-cover" id="inicio">
+        <img className="hero-cover-image" src={hccCover} alt="Hospital de Carazinho" />
+        <div className="hero-cover-shade"></div>
+        <div className="hero-cover-content">
           <div className="eyebrow"><span className="pulse"></span> MOBILIZAÇÃO CIDADÃ · CARAZINHO/RS</div>
           <h1>O hospital é de todos.<br/><em>A participação também.</em></h1>
-          <p className="hero-lead">Queremos transparência, responsabilidade e uma gestão hospitalar que escute a comunidade de Carazinho.</p>
-          <div className="hero-actions"><a className="primary-btn" href="#assinar">✍️ Quero assinar <span>→</span></a><a className="text-link" href="#proposta">Conheça a proposta ↓</a></div>
+          <p>Queremos transparência, responsabilidade e uma gestão hospitalar que escute a comunidade de Carazinho.</p>
+          <div className="hero-actions"><a className="primary-btn" href="#assinar">✍️ Quero assinar <span>→</span></a><a className="cover-text-link" href="#proposta">Conheça a proposta ↓</a></div>
           <div className="trust-line"><span>✓</span> Seu telefone não será exibido publicamente.</div>
         </div>
-        <div className="hero-art" aria-label="Ilustração de cuidado e saúde"><div className="art-orbit orbit-one"></div><div className="art-orbit orbit-two"></div><div className="art-card"><div className="cross">+</div><div className="art-heart">♡</div><div className="art-caption">CUIDAR É UM<br/><b>COMPROMISSO COLETIVO</b></div></div><div className="art-dot dot-a"></div><div className="art-dot dot-b"></div><div className="art-stamp">CARAZINHO<br/><b>RS · BRASIL</b></div></div>
+        <div className="cover-label">CARAZINHO · RIO GRANDE DO SUL</div>
       </section>
 
       <section className="progress-section">

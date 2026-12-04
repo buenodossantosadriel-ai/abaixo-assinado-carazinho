@@ -119,7 +119,7 @@ function App() {
       </section>
 
       <section className="signers-section section">
-        <div className="signers-head"><div><div className="section-kicker">03 — QUEM JÁ APOIA</div><h2>Uma comunidade, uma causa.</h2></div><div className="signers-total">{signers.length} <span>pessoas</span></div></div>
+        <div className="signers-head"><div><div className="section-kicker">03 — QUEM JÁ APOIA</div><h2>Uma comunidade, uma causa.</h2></div><div className="signers-tools"><div className="signers-total">{signers.length} <span>pessoas</span></div><button className="print-button" onClick={()=>window.print()}>Imprimir abaixo-assinado ⎙</button></div></div>
         {loading ? <p className="muted">Carregando apoiadores...</p> : signers.length === 0 ? <div className="empty-state">Sua assinatura pode ser uma das primeiras. 💚</div> : <><div className="signer-grid">{visibleSigners.map((s,i)=><div className="signer" key={s.id}><span className="signer-check">✓</span><span>{s.full_name}</span><small>APOIADOR(A)</small></div>)}</div>{signers.length>8 && <button className="show-more" onClick={()=>setShowAll(!showAll)}>{showAll?'Mostrar menos':'Ver todos os apoiadores ↓'}</button>}</>}
       </section>
 

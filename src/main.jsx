@@ -79,6 +79,11 @@ function App() {
         <img className="hero-cover-image" src={hccCover} alt="Hospital de Carazinho" />
         <div className="hero-cover-shade"></div>
         <div className="hero-cover-content">
+          <div className="petition-header">
+            <h2>ABAIXO-ASSINADO - POVO DE CARAZINHO PELO HCC</h2>
+            <p> Nós, moradores de Carazinho, abaixo assinados, solicitamos ao Presidente da Câmara de Vereadores, Adriel Lopes Machado, que protocole, apure e encaminhe o pedido do povo para que o Estatuto do Hospital de Clínicas de Carazinho (HCC) seja aberto e o povo tenha direito de participar da escolha da gestão, com fim do mandato de 15 anos.</p>
+            <strong>Carazinho, 2026</strong>
+          </div>
           <div className="eyebrow"><span className="pulse"></span> MOBILIZAÇÃO CIDADÃ · CARAZINHO/RS</div>
           <h1>O hospital é de todos.<br/><em>A participação também.</em></h1>
           <p>Queremos transparência, responsabilidade e uma gestão hospitalar que escute a comunidade de Carazinho.</p>

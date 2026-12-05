@@ -43,7 +43,7 @@ function App() {
 
   const progress = Math.min((signers.length / GOAL) * 100, 100);
   const visibleSigners = showAll ? signers : signers.slice(0, 8);
-  const shareText = 'Eu apoio uma gestão hospitalar mais transparente, participativa e comprometida com a qualidade do atendimento em Carazinho. Assine e compartilhe:';
+  const shareText = 'Eu apoio a proposta de divisão da gestão do Hospital de Caridade de Carazinho: SUS com seleção pública, metas e fiscalização; particular e convênios com o HCC. Assine e compartilhe:';
   async function submit(e) {
     e.preventDefault();
     setNotice({type:'',text:''});
@@ -82,8 +82,8 @@ function App() {
         <div className="hero-cover-shade"></div>
         <div className="hero-cover-content">
           <div className="petition-header">
-            <h2>ABAIXO-ASSINADO - POVO DE CARAZINHO PELO HCC</h2>
-            <p> Nós, moradores de Carazinho, abaixo assinados, solicitamos ao Presidente da Câmara de Vereadores, Adriel Lopes Machado, que protocole, apure e encaminhe o pedido do povo para que o Estatuto do Hospital de Clínicas de Carazinho (HCC) seja aberto e o povo tenha direito de participar da escolha da gestão, com fim do mandato de 15 anos.</p>
+            <h2>DIVIDIR A GESTÃO DO HOSPITAL DE CARAZINHO: SUS por Chamamento Público de 4 anos, Particular com o HCC</h2>
+            <p>Nós, moradores de Carazinho/RS e da região, pedimos a divisão da gestão do Hospital de Caridade de Carazinho, com transparência, prazo e participação do povo.</p>
             <strong>Carazinho, 2026</strong>
           </div>
           <div className="eyebrow"><span className="pulse"></span> MOBILIZAÇÃO CIDADÃ · CARAZINHO/RS</div>
@@ -102,14 +102,36 @@ function App() {
       </section>
 
       <section className="proposal section" id="proposta">
-        <div className="section-kicker">01 — O QUE ESTAMOS PEDINDO</div>
-        <div className="proposal-grid"><div><h2>Uma gestão aberta à comunidade e comprometida com resultados.</h2><p className="muted">A saúde precisa de diálogo, fiscalização e compromisso público. Esta mobilização busca levar uma proposta de debate à Câmara Municipal.</p></div>
-          <div className="proposal-items">
-            <article><span className="item-icon">◎</span><div><h3>Chamamento público</h3><p>Critérios claros para que entidades habilitadas, organizações sem fins lucrativos, instituições comunitárias e religiosas possam apresentar propostas de gestão, quando juridicamente cabível.</p></div></article>
-            <article><span className="item-icon">◷</span><div><h3>Gestão com prazo e avaliação</h3><p>Debater um período de até quatro anos, com metas, indicadores, avaliação periódica e possibilidade de substituição conforme regras legais e contratuais.</p></div></article>
-            <article><span className="item-icon">▤</span><div><h3>Transparência e prestação de contas</h3><p>Divulgação de resultados, receitas, despesas, contratos e indicadores de atendimento, respeitando a legislação e os dados protegidos.</p></div></article>
-            <article><span className="item-icon">♡</span><div><h3>Escuta da população</h3><p>Participação social para acompanhar a qualidade do atendimento e contribuir com melhorias contínuas.</p></div></article>
-          </div>
+        <div className="section-kicker">01 — ABAIXO-ASSINADO E REIVINDICAÇÕES</div>
+        <div className="manifesto-intro">
+          <h2>DIVIDIR A GESTÃO DO HOSPITAL DE CARAZINHO: SUS por Chamamento Público de 4 anos, Particular com o HCC</h2>
+          <p>Nós, moradores de Carazinho/RS e da região, pedimos a <b>DIVISÃO DA GESTÃO</b> do Hospital de Caridade de Carazinho, com transparência, prazo e participação do povo.</p>
+          <p className="manifesto-emphasis">NÃO ESTAMOS PEDINDO PARA O HCC SAIR DO HOSPITAL.</p>
+          <p>O prédio e o CNPJ do Hospital de Caridade são do HCC, uma entidade privada filantrópica, e nós respeitamos isso. Ninguém quer tomar o hospital de ninguém.</p>
+          <p>O que estamos pedindo é <b>JUSTIÇA com o dinheiro público:</b></p>
+          <p>O SUS é do povo. O dinheiro da emergência, UTI, maternidade, leitos e cirurgias do SUS é público e vem dos impostos de todos nós.</p>
+        </div>
+        <div className="proposal-items manifesto-items">
+          <article><span className="item-icon">01</span><div><h3>CHAMAMENTO PÚBLICO PARA A PARTE DO SUS</h3><p>Que a Prefeitura de Carazinho promova estudos técnicos, jurídicos e financeiros e adote os procedimentos legais cabíveis para selecionar, por processo público, uma Organização Social (OS) sem fins lucrativos, devidamente qualificada conforme a Lei Municipal nº 8.345/2018 e a Lei Federal nº 9.637/1998, quando aplicáveis, para gerir exclusivamente os serviços vinculados ao SUS no Hospital de Caridade de Carazinho. A divisão deverá ser considerada somente se demonstrada sua viabilidade jurídica, estrutural, financeira e operacional.</p></div></article>
+          <article><span className="item-icon">02</span><div><h3>GESTÃO DE 4 ANOS, COM METAS E TROCA SE NÃO FOR BEM</h3><p>Contrato com prazo proposto de quatro anos, metas claras de tempo de espera, atendimento, leitos e transparência, além de avaliação periódica. A renovação ou substituição deverá seguir os requisitos legais e o desempenho apurado. Queremos avaliação contínua, não longos períodos sem fiscalização.</p></div></article>
+          <article><span className="item-icon">03</span><div><h3>PARTICULAR E CONVÊNIOS CONTINUAM COM O HCC</h3><p>A proposta é que os atendimentos de planos de saúde e particulares continuem sob gestão do HCC, com separação administrativa, financeira e contábil em relação aos recursos e serviços do SUS, desde que isso seja juridicamente e operacionalmente viável. Ninguém perde o que é seu.</p></div></article>
+          <article><span className="item-icon">04</span><div><h3>CONSELHO GESTOR COM O POVO</h3><p>Criação de um Conselho Gestor Misto, com representantes da Prefeitura, da entidade responsável pela gestão do SUS, do HCC, do Conselho Municipal de Saúde e da comunidade — incluindo organizações da sociedade civil e usuários — para acompanhar periodicamente receitas, despesas, atendimento e critérios transparentes de utilização de leitos e centro cirúrgico, respeitadas as competências legais de cada órgão.</p></div></article>
+          <article><span className="item-icon">05</span><div><h3>TRANSPARÊNCIA TOTAL</h3><p>Publicação mensal, em meio eletrônico, das receitas públicas destinadas aos serviços do SUS, das receitas dos atendimentos particulares e convênios e das despesas correspondentes, observadas as regras de sigilo e proteção de dados.</p></div></article>
+        </div>
+        <div className="law-context">
+          <h3>UMA LEGISLAÇÃO QUE CARAZINHO JÁ POSSUI</h3>
+          <p>Carazinho já possui a <b>Lei Municipal nº 8.345, de 18 de abril de 2018</b>, originada do Projeto de Lei <b>PL 019/18</b>, de autoria do <b>Poder Executivo Municipal</b>, durante a administração do então prefeito <b>Milton Schmitz</b>.</p>
+          <p>Essa legislação trata da qualificação de entidades privadas sem fins lucrativos como Organizações Sociais (OS), inclusive na área da saúde, dentro das condições e procedimentos nela previstos e em conjunto com a legislação federal aplicável.</p>
+          <p>Por isso, solicitamos que o Município avalie os instrumentos legais já existentes e apresente estudos e uma proposta juridicamente viável para a divisão da gestão dos serviços do SUS e dos atendimentos particulares e convênios.</p>
+        </div>
+        <div className="manifesto-closing">
+          <p>Não é ódio, não é briga política, não é contra nenhum grupo. É pelo direito do povo de Carazinho de ter um hospital com gestão com prazo, critérios públicos e fiscalização.</p>
+          <h2>O PARTICULAR FICA COM O HCC.<br/><em>O SUS FICA COM O POVO.</em></h2>
+          <b>Assine e compartilhe!</b>
+        </div>
+        <div className="recipients">
+          <h3>DESTINATÁRIOS DESTE ABAIXO-ASSINADO</h3>
+          <p>Prefeito de Carazinho · Câmara de Vereadores de Carazinho · Secretaria Municipal de Saúde · Ministério Público de Carazinho</p>
         </div>
       </section>
 
@@ -136,7 +158,7 @@ function App() {
 
       <section className="share-banner"><div><span className="section-kicker">A MOBILIZAÇÃO PRECISA DE VOCÊ</span><h2>Compartilhe. Convide. Fortaleça.</h2><p>Quanto mais pessoas participarem, mais forte será o pedido por transparência e melhorias.</p></div><a href={'https://wa.me/?text='+encodeURIComponent(shareText+' '+(typeof window!=='undefined'?window.location.href:''))} target="_blank" rel="noreferrer" className="whatsapp-btn">Compartilhar no WhatsApp ↗</a></section>
 
-      <section className="delivery-note"><div className="delivery-icon">✉</div><div><h3>Destino desta mobilização</h3><p>O abaixo-assinado será organizado para apresentação ao vereador <b>Adriel Lopes Machado</b>, presidente da Câmara Municipal de Carazinho, como pedido de encaminhamento e debate da proposta, respeitando as competências legais e a autonomia jurídica da instituição hospitalar.</p></div></section>
+      <section className="delivery-note"><div className="delivery-icon">✉</div><div><h3>Destinatários desta mobilização</h3><p>Este abaixo-assinado será encaminhado ao <b>Prefeito de Carazinho, à Câmara de Vereadores, à Secretaria Municipal de Saúde e ao Ministério Público de Carazinho</b>, para conhecimento, análise e providências dentro das respectivas competências legais.</p></div></section>
     </main>
     <footer><a className="brand footer-brand" href="#inicio"><span className="brand-mark">+</span><span>CARAZINHO <b>PELO SEU HOSPITAL</b></span></a><p>Uma iniciativa de mobilização cidadã. A saúde é um direito de todos.</p><div className="footer-links"><a href="#proposta">A proposta</a><a href="#assinar">Assinar</a><a href="#privacidade" onClick={e=>{e.preventDefault();document.getElementById('privacy-modal').showModal()}}>Privacidade</a></div><dialog id="privacy-modal" className="privacy-modal"><button className="modal-close" onClick={()=>document.getElementById('privacy-modal').close()}>×</button><h2>Aviso de privacidade</h2><p>Este abaixo-assinado solicita nome completo, telefone com DDD e bairro. O telefone é transformado em um código criptográfico para ajudar a impedir assinaturas duplicadas; o número original não é guardado no banco de dados. O bairro é usado para registro da participação comunitária e não é exibido publicamente. A lista pública exibe somente o nome, mediante autorização expressa no formulário.</p><p>Os dados são utilizados para registrar e contabilizar o apoio a esta mobilização. Você pode solicitar correção ou exclusão dos seus dados pelo canal de contato do responsável pela iniciativa. A publicação do nome depende do consentimento assinalado no formulário.</p><button className="submit-btn" onClick={()=>document.getElementById('privacy-modal').close()}>Fechar</button></dialog><div className="copyright">© {new Date().getFullYear()} · Carazinho, Rio Grande do Sul</div></footer>
   </div>;

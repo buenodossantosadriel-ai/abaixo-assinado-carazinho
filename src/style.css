@@ -59,3 +59,24 @@
 
 .sign-form>label:not(.consent){display:block}
 .sign-form input:not([type=checkbox]){width:100%}
+
+/* Manifesto atualizado: proposta de divisão da gestão SUS / particular */
+.manifesto-intro{max-width:920px;margin:22px 0 30px}
+.manifesto-intro h2{font:800 clamp(27px,3.6vw,39px)/1.16 Manrope,sans-serif;letter-spacing:-.04em;margin:0 0 22px;color:#18352d}
+.manifesto-intro p,.manifesto-items p,.law-context p,.manifesto-closing p{font-size:14px;line-height:1.8;color:#63766b}
+.manifesto-emphasis{display:inline-block;padding:12px 16px;border-left:4px solid #258457;background:#e6f2e8;color:#176c4b!important;font-weight:900;letter-spacing:.02em}
+.manifesto-items{max-width:960px;margin:0}
+.manifesto-items article{padding:22px 0;gap:18px}
+.manifesto-items .item-icon{font:800 13px Manrope;flex:0 0 44px;height:44px}
+.manifesto-items h3{font-size:14px;line-height:1.45}
+.law-context{margin:35px 0 0;padding:25px 28px;background:#e8f0e8;border:1px solid #d8e7da;border-radius:13px}
+.law-context h3,.recipients h3{font:800 15px Manrope;letter-spacing:.04em;margin:0 0 12px;color:#1b6949}
+.law-context p{margin:8px 0}
+.manifesto-closing{margin:34px 0 0;padding:28px;background:#153b30;border-radius:14px;color:white}
+.manifesto-closing p{color:#e2eee5;margin:0 0 18px}
+.manifesto-closing h2{font:900 clamp(23px,3.3vw,35px)/1.2 Manrope;letter-spacing:-.025em;color:white;margin:0 0 14px}
+.manifesto-closing h2 em{font-style:normal;color:#9ee0b3}
+.manifesto-closing>b{font-size:13px;color:#c4e8ce}
+.recipients{margin:22px 0 0;padding:20px 22px;border:1px solid #dfe8df;border-radius:12px;background:#fff}
+.recipients p{margin:0;color:#64776b;font-size:13px;line-height:1.8;font-weight:600}
+@media(max-width:760px){.manifesto-intro h2{font-size:27px}.manifesto-intro p,.manifesto-items p,.law-context p,.manifesto-closing p{font-size:13px}.law-context{padding:20px 18px}.manifesto-closing{padding:23px 19px}.manifesto-items article{gap:13px}}

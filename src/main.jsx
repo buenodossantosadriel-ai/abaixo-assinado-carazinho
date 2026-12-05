@@ -124,6 +124,14 @@ function App() {
           <p>Essa legislação trata da qualificação de entidades privadas sem fins lucrativos como Organizações Sociais (OS), inclusive na área da saúde, dentro das condições e procedimentos nela previstos e em conjunto com a legislação federal aplicável.</p>
           <p>Por isso, solicitamos que o Município avalie os instrumentos legais já existentes e apresente estudos e uma proposta juridicamente viável para a divisão da gestão dos serviços do SUS e dos atendimentos particulares e convênios.</p>
         </div>
+        <div className="history-context">
+          <h3>CARAZINHO JÁ SELECIONOU ENTIDADES PARA A GESTÃO DE SERVIÇOS DE SAÚDE</h3>
+          <p>Os registros públicos do Conselho Municipal de Saúde mostram que Carazinho já discutiu e realizou processos de seleção de entidades para administrar serviços públicos de saúde.</p>
+          <p><b>Em 2018:</b> as Atas nº 236/2018 e 237/2018 do Conselho Municipal de Saúde registram a discussão do edital para a gestão da UPA Armindo Francisco Capitânio. Na reunião de fevereiro, foi informado ao Conselho que a entidade vencedora do processo havia sido o <b>Hospital Sílvio Scopel, de Cerro Branco/RS</b>.</p>
+          <p><b>Em 2019:</b> o município publicou o Chamamento Público nº 002/2019 para selecionar uma Organização Social para a gestão e operacionalização da UPA 24 horas. A publicação do resultado provisório apontou como vencedora o <b>Hospital Psiquiátrico Espírita Mahatma Gandhi</b>.</p>
+          <p>Esses precedentes não significam que o mesmo formato possa ser aplicado automaticamente ao HCC. Eles demonstram, porém, que a seleção pública de entidades para serviços de saúde já foi utilizada em Carazinho. Por isso, pedimos que o Município estude, com transparência e pareceres técnicos e jurídicos, a possibilidade de aplicar instrumentos legais adequados aos serviços do SUS no Hospital de Caridade.</p>
+          <div className="history-sources"><b>DOCUMENTOS PARA CONSULTA</b><a href="https://camaracrz.rs.gov.br/system/filemanager/files/pedidos_anexos_96_105_1531489460.pdf#page=3" target="_blank" rel="noreferrer">Atas nº 236/2018 e 237/2018 do Conselho Municipal de Saúde ↗</a><a href="https://pesquisa.in.gov.br/imprensa/servlet/INPDFViewer?captchafield=firstAccess&data=12%2F04%2F2019&jornal=530&pagina=211#page=1" target="_blank" rel="noreferrer">Publicação no Diário Oficial da União — Chamamento Público nº 002/2019 ↗</a></div>
+        </div>
         <div className="manifesto-closing">
           <p>Não é ódio, não é briga política, não é contra nenhum grupo. É pelo direito do povo de Carazinho de ter um hospital com gestão com prazo, critérios públicos e fiscalização.</p>
           <h2>O PARTICULAR FICA COM O HCC.<br/><em>O SUS FICA COM O POVO.</em></h2>

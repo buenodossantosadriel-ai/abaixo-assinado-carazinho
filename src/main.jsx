@@ -136,6 +136,12 @@ function App() {
           <p>Esse exemplo reforça que o Município já utiliza instrumentos de contratação e seleção de entidades para a gestão de serviços públicos de saúde. A comunidade pede que sejam apresentados estudos sobre a viabilidade de um modelo juridicamente adequado também para os serviços do SUS no HCC, sem confundir a gestão da UPA com a gestão e a propriedade do Hospital de Caridade.</p>
           <div className="history-sources"><b>DOCUMENTOS PARA CONSULTA</b><a href="https://camaracrz.rs.gov.br/system/filemanager/files/pedidos_anexos_96_105_1531489460.pdf#page=3" target="_blank" rel="noreferrer">Atas nº 236/2018 e 237/2018 do Conselho Municipal de Saúde ↗</a><a href="https://pesquisa.in.gov.br/imprensa/servlet/INPDFViewer?captchafield=firstAccess&data=12%2F04%2F2019&jornal=530&pagina=211#page=1" target="_blank" rel="noreferrer">Publicação no Diário Oficial da União — Chamamento Público nº 002/2019 ↗</a><a href="https://pncp.gov.br/app/contratos/87613535000116/2026/177" target="_blank" rel="noreferrer">PNCP — Contrato nº 1/2026 da UPA ↗</a><a href="https://pncp.gov.br/app/editais/87613535000116/2026/604" target="_blank" rel="noreferrer">PNCP — Chamamento Público CHP nº 008/2026 ↗</a></div>
         </div>
+        <div className="president-appeal">
+          <h3>UM PEDIDO AO PRESIDENTE DA CÂMARA</h3>
+          <p>Neste ano, o presidente da Câmara de Vereadores, <b>Adriel Lopes Machado</b>, já demonstrou apoio ao HCC, avocando e aprovando mais de <b>R$ 8 milhões</b> em recursos para o hospital, incluindo <b>R$ 500 mil provenientes da própria Câmara</b>, destinados ao pagamento do 13º salário dos funcionários.</p>
+          <p>Agora, pedimos que também ajude Carazinho a avançar na discussão e aprovação de um <b>chamamento público para a gestão dos serviços do SUS</b>, com transparência, critérios claros e fiscalização da população.</p>
+          <p>O apoio que já foi dado ao HCC pode agora contribuir para construir uma solução transparente e responsável para o SUS.</p>
+        </div>
         <div className="manifesto-closing">
           <p>Não é ódio, não é briga política, não é contra nenhum grupo. É pelo direito do povo de Carazinho de ter um hospital com gestão com prazo, critérios públicos e fiscalização.</p>
           <h2>O PARTICULAR FICA COM O HCC.<br/><em>O SUS FICA COM O POVO.</em></h2>

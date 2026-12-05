@@ -80,3 +80,13 @@
 .recipients{margin:22px 0 0;padding:20px 22px;border:1px solid #dfe8df;border-radius:12px;background:#fff}
 .recipients p{margin:0;color:#64776b;font-size:13px;line-height:1.8;font-weight:600}
 @media(max-width:760px){.manifesto-intro h2{font-size:27px}.manifesto-intro p,.manifesto-items p,.law-context p,.manifesto-closing p{font-size:13px}.law-context{padding:20px 18px}.manifesto-closing{padding:23px 19px}.manifesto-items article{gap:13px}}
+
+
+/* Histórico documentado de seleções públicas na saúde */
+.history-context{margin:24px 0 0;padding:25px 28px;background:#f5f8f4;border:1px solid #dce8dd;border-radius:13px}
+.history-context h3{font:800 15px/1.45 Manrope;letter-spacing:.035em;margin:0 0 13px;color:#1b6949}
+.history-context p{font-size:13px;line-height:1.8;color:#63766b;margin:9px 0}
+.history-sources{display:grid;gap:9px;margin-top:18px;padding-top:15px;border-top:1px solid #dce8dd}
+.history-sources b{font-size:10px;letter-spacing:.12em;color:#1b6949}
+.history-sources a{font-size:12px;line-height:1.5;font-weight:700;color:#267b55;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+@media(max-width:760px){.history-context{padding:20px 18px}.history-context p{font-size:12px}}

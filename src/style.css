@@ -90,3 +90,31 @@
 .history-sources b{font-size:10px;letter-spacing:.12em;color:#1b6949}
 .history-sources a{font-size:12px;line-height:1.5;font-weight:700;color:#267b55;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
 @media(max-width:760px){.history-context{padding:20px 18px}.history-context p{font-size:12px}}
+
+
+/* Ajuste geral de legibilidade: textos ligeiramente maiores */
+.hero-cover-content>p{font-size:18px}
+.petition-header p{font-size:clamp(13px,1.3vw,16px)}
+.petition-header strong{font-size:13px}
+.progress-bottom,.trust-line{font-size:13px}
+.manifesto-intro p,.manifesto-items p,.law-context p,.manifesto-closing p{font-size:15px}
+.manifesto-items h3,.law-context h3,.history-context h3{font-size:16px}
+.history-context p{font-size:14px}
+.history-sources a{font-size:13px}
+.sign-form>label:not(.consent){font-size:13px}
+.consent{font-size:12px}
+.form-foot{font-size:11px}
+.signer>span:nth-child(2){font-size:13px}
+.context-band p,.delivery-note p{font-size:15px}
+@media(max-width:760px){
+ .hero-cover-content>p{font-size:14px}
+ .petition-header p{font-size:13px}
+ .petition-header strong{font-size:12px}
+ .progress-bottom,.trust-line{font-size:12px}
+ .manifesto-intro p,.manifesto-items p,.law-context p,.manifesto-closing p{font-size:14px}
+ .manifesto-items h3,.law-context h3,.history-context h3{font-size:15px}
+ .history-context p{font-size:13px}
+ .history-sources a{font-size:13px}
+ .consent{font-size:12px}
+ .context-band p,.delivery-note p{font-size:14px}
+}

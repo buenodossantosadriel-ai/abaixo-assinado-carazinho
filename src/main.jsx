@@ -210,6 +210,33 @@ function App() {
           <p><b>DINHEIRO PÚBLICO EXIGE TRANSPARÊNCIA. SAÚDE PÚBLICA EXIGE RESPEITO.</b></p>
           <div className="history-sources"><b>DIREITOS DOS USUÁRIOS E CANAIS OFICIAIS DE MANIFESTAÇÃO</b><a href="https://www.gov.br/saude/pt-br/canais-de-atendimento/ouvsus" target="_blank" rel="noreferrer">Ministério da Saúde — Ouvidoria-Geral do SUS ↗</a><a href="https://www.gov.br/pt-br/servicos/cadastrar-manifestacao-na-ouvidoria-geral-do-sus-ouvsus" target="_blank" rel="noreferrer">Registrar reclamação ou denúncia na OuvSUS/Fala.BR ↗</a><a href="https://www.gov.br/saude/pt-br/assuntos/noticias/2026/outubro/discriminacao-politica-no-atendimento-em-saude-pode-ser-denunciada-pelo-136-da-ouvidoria-do-sus/" target="_blank" rel="noreferrer">Ministério da Saúde — orientações sobre manifestações pelo telefone 136 ↗</a></div>
         </div>
+        <div className="history-context governance-context">
+          <h3>TRANSPARÊNCIA INSTITUCIONAL, REPRESENTATIVIDADE COMUNITÁRIA E GOVERNANÇA DO HCC</h3>
+          <p>O Estatuto Social do Hospital de Clínicas de Carazinho, aprovado em Assembleia Geral em 6 de dezembro de 2023, define o HCC como associação civil sem fins lucrativos, de utilidade pública, filantrópica e beneficente. O documento estabelece regras para a composição do quadro associativo, a participação da comunidade e a escolha e fiscalização dos órgãos de administração.</p>
+          <p><b>O que o próprio Estatuto estabelece:</b></p>
+          <ul>
+            <li><b>Artigo 5º:</b> prevê as categorias de associados fundadores, benfeitores, beneméritos e comunitários. Entre os representantes comunitários, inclui representantes dos Poderes Executivo e Legislativo municipais, sindicatos, associações, entidades beneficentes, associações comunitárias e clubes de serviço de Carazinho.</li>
+            <li><b>Artigo 5º, §1º:</b> determina que determinadas entidades comunitárias informem anualmente à Diretoria os nomes de seus representantes e respectivos suplentes.</li>
+            <li><b>Artigo 7º:</b> estabelece condições para que associados no gozo de seus direitos possam votar e ser votados.</li>
+            <li><b>Artigos 13º e 14º:</b> definem a Assembleia Geral como órgão soberano da associação e atribuem a ela, entre outras competências, eleger e destituir membros da Diretoria Executiva, do Conselho Consultivo e do Conselho Fiscal, além de apreciar balanços e relatórios.</li>
+            <li><b>Artigo 19º:</b> prevê a realização de Assembleias Comunitárias para troca de informações, sugestões e questionamentos, com participação livre da cidadania.</li>
+            <li><b>Artigo 20º:</b> prevê que Assembleia Geral Extraordinária também possa ser convocada por requerimento de 20% dos associados com direito a voto.</li>
+          </ul>
+          <p><b>Diante dessas disposições, solicitamos à Câmara Municipal que requeira ao HCC e aos órgãos competentes esclarecimentos e documentos sobre:</b></p>
+          <ul>
+            <li>O número atual de associados em cada categoria e o total de associados com direito a voto;</li>
+            <li>Os critérios de admissão, permanência, suspensão e exclusão de associados;</li>
+            <li>Quais entidades comunitárias estão atualmente representadas e como indicam seus representantes e suplentes;</li>
+            <li>Como são convocadas e divulgadas as Assembleias Comunitárias previstas no artigo 19º e como a população pode participar;</li>
+            <li>As atas das últimas Assembleias Gerais e Comunitárias, eleições e posses, com resguardo de dados pessoais protegidos por lei;</li>
+            <li>Os procedimentos adotados para eleição, fiscalização e eventual destituição dos órgãos de administração, conforme o Estatuto;</li>
+            <li>Como são apresentados aos associados os balanços, relatórios de atividades, resultados e prestações de contas.</li>
+          </ul>
+          <p>Também solicitamos que seja avaliada a ampliação dos mecanismos de participação social, transparência e acompanhamento comunitário da gestão, especialmente quanto à aplicação dos recursos públicos destinados aos serviços do SUS e à qualidade do atendimento prestado à população.</p>
+          <p><b>Não estamos afirmando que exista irregularidade na composição ou na administração do HCC.</b> Estamos pedindo que as regras do próprio Estatuto sejam esclarecidas e que a comunidade conheça, de forma objetiva e documentada, como funciona sua representação e participação nas decisões de uma instituição de grande relevância para a saúde de Carazinho.</p>
+          <p><b>Uma instituição que presta serviços essenciais à população e recebe recursos públicos deve manter transparência compatível com suas responsabilidades e com as obrigações legais relacionadas a esses recursos.</b></p>
+          <div className="history-sources"><b>DOCUMENTO DE REFERÊNCIA</b><span>Estatuto Social do Hospital de Clínicas de Carazinho — alteração e consolidação aprovadas em 06/12/2023, especialmente artigos 1º, 5º, 7º, 13º, 14º, 19º e 20º.</span></div>
+        </div>
         <div className="manifesto-closing">
           <p>Não é ódio, não é briga política, não é contra nenhum grupo. É pelo direito do povo de Carazinho de ter um hospital com gestão com prazo, critérios públicos e fiscalização.</p>
           <h2>O PARTICULAR FICA COM O HCC.<br/><em>O SUS FICA COM O POVO.</em></h2>

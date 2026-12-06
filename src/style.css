@@ -118,3 +118,25 @@
  .consent{font-size:12px}
  .context-band p,.delivery-note p{font-size:14px}
 }
+
+
+/* Segundo ajuste de legibilidade: pequeno aumento adicional */
+.manifesto-intro p,.manifesto-items p,.law-context p,.manifesto-closing p{font-size:16px}
+.history-context p{font-size:15px}
+.history-sources a{font-size:14px}
+.sign-form>label:not(.consent){font-size:14px}
+.consent{font-size:13px}
+.form-foot{font-size:12px}
+.signer>span:nth-child(2){font-size:14px}
+.context-band p,.delivery-note p{font-size:16px}
+.nav-cta,.cover-text-link,.show-more{font-size:14px}
+@media(max-width:760px){
+ .manifesto-intro p,.manifesto-items p,.law-context p,.manifesto-closing p{font-size:15px}
+ .history-context p{font-size:14px}
+ .history-sources a{font-size:14px}
+ .context-band p,.delivery-note p{font-size:15px}
+ .hero-cover-content>p{font-size:15px}
+ .petition-header p{font-size:14px}
+ .sign-form>label:not(.consent){font-size:14px}
+ .consent{font-size:13px}
+}

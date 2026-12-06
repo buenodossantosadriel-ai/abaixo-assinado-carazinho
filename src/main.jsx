@@ -121,6 +121,7 @@ function App() {
             <p>O Hospital de Caridade de Carazinho é uma instituição de enorme importância para toda a comunidade. Sua relevância social exige transparência, responsabilidade e compromisso com a população.</p>
             <p>Defendemos que a comunidade tenha voz e participação efetiva nas decisões relacionadas ao hospital, especialmente na aplicação dos recursos públicos destinados ao atendimento pelo SUS. Queremos prestação de contas clara e acessível e atendimento digno, humano e respeitoso a todos os pacientes, independentemente de serem atendidos pelo SUS, por convênios ou de forma particular.</p>
             <p><b>O hospital não pode se distanciar da população que depende dele. O HCC deve estar a serviço do povo, com transparência, respeito e participação comunitária!</b></p>
+            <p><b>O HCC não pode ser visto apenas como uma instituição administrada por uma diretoria. Ele precisa manter seu compromisso com a comunidade que depende dele.</b></p>
           </div>
         </div>
         <div className="proposal-items manifesto-items">

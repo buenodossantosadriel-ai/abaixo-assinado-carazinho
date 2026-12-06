@@ -123,6 +123,7 @@ function App() {
             <p><b>O hospital não pode se distanciar da população que depende dele. O HCC deve estar a serviço do povo, com transparência, respeito e participação comunitária!</b></p>
             <p><b>O HCC não pode ser visto apenas como uma instituição administrada por uma diretoria. Ele precisa manter seu compromisso com a comunidade que depende dele.</b></p>
             <p><b>O HCC é do povo e para o povo. A população não está pedindo um favor. Está pedindo transparência, respeito e participação em uma instituição essencial para sua saúde.</b></p>
+            <p><b>O HCC é do povo e para o povo. A população não está pedindo um favor. Está pedindo transparência, respeito e participação em uma instituição essencial para sua saúde.</b></p>
           </div>
         </div>
         <div className="proposal-items manifesto-items">

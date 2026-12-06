@@ -95,6 +95,12 @@ function App() {
         <div className="cover-label">CARAZINHO · RIO GRANDE DO SUL</div>
       </section>
 
+      <section id="balanco-2025-destaque" style={{padding:'24px 20px',background:'#f3f7f5',textAlign:'center',borderBottom:'1px solid #dce7e1'}}>
+        <p style={{margin:'0 0 12px',fontWeight:800,fontSize:'clamp(17px, 3vw, 22px)',color:'#173d2d'}}>TRANSPARÊNCIA: CONSULTE O BALANÇO 2025 DO HCC</p>
+        <p style={{margin:'0 auto 16px',maxWidth:'680px',color:'#40534a'}}>Veja o documento oficial com as demonstrações contábeis e notas explicativas que embasam os questionamentos deste abaixo-assinado.</p>
+        <a href="https://www.hcc.org.br/site/dados/balanco/balanco2025.pdf" target="_blank" rel="noopener noreferrer" style={{display:'inline-block',padding:'14px 24px',background:'#176b45',color:'#fff',fontWeight:800,textDecoration:'none',borderRadius:'10px',boxShadow:'0 4px 12px rgba(23,107,69,.18)'}}>📄 ABRIR / BAIXAR BALANÇO 2025 (PDF) ↗</a>
+      </section>
+
       <section className="progress-section">
         <div className="progress-top"><div><span className="eyebrow dark">NOSSA PRIMEIRA CONQUISTA</span><h2>500 vozes por um hospital melhor.</h2></div><div className="counter"><strong>{signers.length}</strong><span>assinaturas</span></div></div>
         <div className="progress-track"><div className="progress-fill" style={{width:progress+'%'}}></div></div>

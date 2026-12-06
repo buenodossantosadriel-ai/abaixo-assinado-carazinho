@@ -153,6 +153,35 @@ function App() {
           <p><b>Não estamos afirmando que houve desvio ou irregularidade.</b> Estamos pedindo transparência, separação contábil, contrato com metas, fiscalização e acesso público aos dados. O dinheiro público destinado à saúde precisa ter sua aplicação demonstrada à população.</p>
           <div className="history-sources"><b>DOCUMENTOS E NOTÍCIAS PARA CONFERÊNCIA</b><a href="https://ocorrespondente.net/noticias/ver/6512/prefeitura-realiza-novo-repasse-de-r-14-milhao-ao-hcc-e-total-ultrapassa-r-54-milhoes-em-2026" target="_blank" rel="noreferrer">30/10/2026 — Prefeitura: repasse de R$ 1.419.883,71 e total municipal de R$ 54.056.752,84 ↗</a><a href="https://ocorrespondente.net/noticias/ver/6514/camara-de-vereadores-anuncia-compromisso-para-ampliar-uti-do-hospital-de-clinicas-de-carazinho" target="_blank" rel="noreferrer">30/11/2026 — Entrevista com o presidente do HCC: cerca de R$ 55 milhões em recursos públicos e R$ 75 milhões em custos dos atendimentos SUS no período ↗</a><a href="https://www.hcc.org.br/site/dados/balanco/balanco2024.pdf#page=3" target="_blank" rel="noreferrer">Balanço contábil do HCC — exercício de 2024 ↗</a><a href="https://www.hcc.org.br/site/dados/balanco/balanco2025.pdf" target="_blank" rel="noreferrer">Balanço contábil do HCC — exercício de 2025, publicado pelo HCC ↗</a><a href="https://www.hcc.org.br/site/balanco" target="_blank" rel="noreferrer">Página oficial de demonstrações contábeis do HCC ↗</a><a href="https://www.hcc.org.br/site/dados/balanco/1702022aditivo304.pdf#page=6" target="_blank" rel="noreferrer">Contrato nº 170/2022 — Aditivo nº 304/2025 e Plano Operativo Anual 2026 ↗</a><a href="https://www.hcc.org.br/site/noticia_detalhes.php?i=1708" target="_blank" rel="noreferrer">21/09/2026 — HCC informa déficit mensal de aproximadamente R$ 1,3 milhão no SUS ↗</a><a href="https://www.hcc.org.br/site/noticia_detalhes?i=1707" target="_blank" rel="noreferrer">18/09/2026 — HCC e Prefeitura discutem déficit do SUS ↗</a><a href="https://ocorrespondente.net/noticias/ver/6697/hcc-vai-receber-r-825-mil-do-estado-para-ajudar-a-cobrir-deficit" target="_blank" rel="noreferrer">27/11/2026 — Repasse estadual de R$ 825.831,86 anunciado para dezembro (não incluído como recebido antes de dezembro) ↗</a></div>
         </div>
+        <div className="history-context cost-allocation-context">
+          <h3>DETALHAMENTO DOS CUSTOS: QUANTO É GASTO COM SUS, CONVÊNIOS E PARTICULARES?</h3>
+          <p>O balanço de 2025 apresenta <b>R$ 84.679.754,31 em despesas e custos operacionais totais</b>, mas os demonstrativos disponibilizados não permitem identificar, por modalidade de atendimento, quanto desse valor corresponde aos pacientes do SUS, quanto aos convênios e quanto aos particulares. Também registra <b>R$ 54.673.522,59 em receitas relacionadas ao SUS</b>. Esses números, isoladamente, não mostram quanto custa efetivamente atender cada grupo.</p>
+          <p>O hospital possui uma estrutura utilizada, em diferentes proporções, por pacientes do SUS, de convênios e particulares. Por isso, queremos saber como são distribuídos os custos de funcionamento dessa estrutura e quais critérios são utilizados para fazer essa divisão.</p>
+          <p><b>Solicitamos a apresentação de demonstrativo anual e mensal, com o valor total de cada despesa e sua divisão entre SUS, convênios e particulares, incluindo, no mínimo:</b></p>
+          <ul>
+            <li>Energia elétrica, água e esgoto;</li>
+            <li>Alimentação de pacientes e funcionários;</li>
+            <li>Limpeza, higienização, lavanderia e coleta de resíduos;</li>
+            <li>Manutenção predial, instalações e equipamentos;</li>
+            <li>Funcionários, salários, encargos, plantões e equipes terceirizadas;</li>
+            <li>Serviços médicos e demais serviços de terceiros;</li>
+            <li>Medicamentos, materiais hospitalares e materiais cirúrgicos;</li>
+            <li>Gases medicinais, segurança, administração e demais despesas gerais.</li>
+          </ul>
+          <p>Para cada categoria, a prestação de contas deverá informar o valor total, a parcela atribuída ao SUS, a parcela atribuída aos convênios e a parcela atribuída aos particulares. Quando uma despesa atender a mais de uma modalidade, deverá ser apresentado o critério técnico utilizado para o rateio, acompanhado de memória de cálculo e documentação que permita sua conferência.</p>
+          <p><b>Também solicitamos esclarecimentos objetivos:</b></p>
+          <ul>
+            <li>O HCC mantém contabilidade de custos por centro de custo e por modalidade de atendimento?</li>
+            <li>Qual metodologia é utilizada para dividir despesas compartilhadas, como energia, limpeza, alimentação, manutenção e administração?</li>
+            <li>Quem é responsável por elaborar, revisar e fiscalizar esses rateios?</li>
+            <li>Os custos são apurados mensalmente e comparados com as receitas de cada modalidade?</li>
+            <li>Os demonstrativos e os critérios de rateio podem ser publicados para consulta da população e dos órgãos de fiscalização?</li>
+          </ul>
+          <p><b>DEFENDEMOS UMA GESTÃO PRÓPRIA E INDEPENDENTE PARA OS SERVIÇOS DO SUS</b>, caso estudo técnico, jurídico, financeiro e operacional confirme sua viabilidade e sejam cumpridas todas as exigências legais. A gestão dos atendimentos particulares e de convênios poderá permanecer com o HCC, enquanto os serviços do SUS deverão ter responsabilidades, controles, receitas e despesas identificáveis e prestação de contas próprias.</p>
+          <p>Os recursos públicos vinculados ao SUS devem ser utilizados exclusivamente nas finalidades para as quais foram destinados e em benefício dos usuários do SUS. Quando houver despesas compartilhadas, como energia, alimentação, limpeza, manutenção ou serviços administrativos, deve existir rateio técnico, proporcional, documentado e auditável. Não se pretende impedir o pagamento de custos legítimos compartilhados, mas exigir que a parcela atribuída ao SUS seja comprovada e que não sejam transferidos indevidamente custos de uma modalidade para outra.</p>
+          <p>Queremos saber quanto custa manter o atendimento do SUS, quanto custa atender convênios e particulares e como cada modalidade participa das despesas gerais do hospital. <b>Não basta apresentar apenas o total que entra e o total que sai: é necessário demonstrar como os custos são distribuídos.</b></p>
+          <p>Essa solicitação não afirma que exista desvio ou irregularidade, nem presume que o hospital não faça controles internos. Exige que os critérios e os números sejam apresentados de forma clara, verificável e acessível à população.</p>
+        </div>
         <div className="history-context dignity-context">
           <h3>PRESTAÇÃO DE CONTAS E ATENDIMENTO DIGNO: O POVO MERECE RESPEITO!</h3>
           <p>Não queremos apenas transparência sobre o dinheiro público destinado ao HCC. Queremos também que cada cidadão receba atendimento digno, respeitoso e humanizado.</p>

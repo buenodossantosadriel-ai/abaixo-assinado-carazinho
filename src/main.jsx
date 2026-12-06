@@ -155,6 +155,7 @@ function App() {
         </div>
         <div className="history-context cost-allocation-context">
           <h3>DETALHAMENTO DOS CUSTOS: QUANTO É GASTO COM SUS, CONVÊNIOS E PARTICULARES?</h3>
+          <p><b>CONSULTE O DOCUMENTO ORIGINAL:</b> Para que cada cidadão possa conferir os números e analisar os demonstrativos, disponibilizamos o <a href="https://www.hcc.org.br/site/dados/balanco/balanco2025.pdf" target="_blank" rel="noopener noreferrer">Balanço 2025 do HCC, com notas explicativas (PDF)</a>, publicado na página oficial de demonstrações contábeis do próprio hospital.</p>
           <p>O balanço de 2025 apresenta <b>R$ 84.679.754,31 em despesas e custos operacionais totais</b>, mas os demonstrativos disponibilizados não permitem identificar, por modalidade de atendimento, quanto desse valor corresponde aos pacientes do SUS, quanto aos convênios e quanto aos particulares. Também registra <b>R$ 54.673.522,59 em receitas relacionadas ao SUS</b>. Esses números, isoladamente, não mostram quanto custa efetivamente atender cada grupo.</p>
           <p>O hospital possui uma estrutura utilizada, em diferentes proporções, por pacientes do SUS, de convênios e particulares. Por isso, queremos saber como são distribuídos os custos de funcionamento dessa estrutura e quais critérios são utilizados para fazer essa divisão.</p>
           <p><b>Solicitamos a apresentação de demonstrativo anual e mensal, com o valor total de cada despesa e sua divisão entre SUS, convênios e particulares, incluindo, no mínimo:</b></p>

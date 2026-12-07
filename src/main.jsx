@@ -43,7 +43,7 @@ function App() {
 
   const progress = Math.min((signers.length / GOAL) * 100, 100);
   const visibleSigners = showAll ? signers : signers.slice(0, 8);
-  const shareText = 'Eu apoio a proposta de divisão da gestão do Hospital de Caridade de Carazinho: SUS com seleção pública, metas e fiscalização; particular e convênios com o HCC. Assine e compartilhe:';
+  const shareText = 'Eu apoio o abaixo-assinado Povo de Carazinho pela Saúde Pública: transparência e participação popular no HCC, atendimento digno pelo SUS e recuperação do Antigo Hospital Operário. Assine e compartilhe:';
   async function submit(e) {
     e.preventDefault();
     setNotice({type:'',text:''});
@@ -75,15 +75,15 @@ function App() {
   }
 
   return <div className="site-shell">
-    <header className="topbar"><a className="brand" href="#inicio"><span className="brand-mark">+</span><span>CARAZINHO <b>PELO SEU HOSPITAL</b></span></a><a className="nav-cta" href="#assinar">Assinar agora <span>↗</span></a></header>
+    <header className="topbar"><a className="brand" href="#inicio"><span className="brand-mark">+</span><span>POVO DE CARAZINHO <b>PELA SAÚDE PÚBLICA</b></span></a><a className="nav-cta" href="#assinar">Assinar agora <span>↗</span></a></header>
     <main>
       <section className="hero-cover" id="inicio">
         <img className="hero-cover-image" src={hccCover} alt="Hospital de Carazinho" />
         <div className="hero-cover-shade"></div>
         <div className="hero-cover-content">
           <div className="petition-header">
-            <h2>ESTUDO PARA SEPARAR A GESTÃO DOS SERVIÇOS DO SUS NO HOSPITAL DE CARAZINHO</h2>
-            <p>Nós, moradores de Carazinho/RS e da região, pedimos a divisão da gestão do Hospital de Caridade de Carazinho, com transparência, prazo e participação do povo.</p>
+            <h2>ABAIXO-ASSINADO — POVO DE CARAZINHO PELA SAÚDE PÚBLICA</h2>
+            <p>Transparência e participação popular no HCC, atendimento digno pelo SUS e recuperação do Antigo Hospital Operário.</p>
             <strong>Carazinho, 2026</strong>
           </div>
           <div className="eyebrow"><span className="pulse"></span> MOBILIZAÇÃO CIDADÃ · CARAZINHO/RS</div>
@@ -110,8 +110,8 @@ function App() {
       <section className="proposal section" id="proposta">
         <div className="section-kicker">01 — ABAIXO-ASSINADO E REIVINDICAÇÕES</div>
         <div className="manifesto-intro">
-          <h2>ESTUDO PARA SEPARAR A GESTÃO DOS SERVIÇOS DO SUS NO HOSPITAL DE CARAZINHO</h2>
-          <p>Nós, moradores de Carazinho/RS e da região, pedimos a <b>DIVISÃO DA GESTÃO</b> do Hospital de Caridade de Carazinho, com transparência, prazo e participação do povo.</p>
+          <h2>POVO DE CARAZINHO PELA SAÚDE PÚBLICA</h2>
+          <p>Reivindicamos <b>TRANSPARÊNCIA E PARTICIPAÇÃO POPULAR NO HCC, ATENDIMENTO DIGNO PELO SUS E RECUPERAÇÃO DO ANTIGO HOSPITAL OPERÁRIO</b>.</p>
           <p className="manifesto-emphasis">NÃO ESTAMOS PEDINDO PARA O HCC SAIR DO HOSPITAL.</p>
           <p>O Hospital de Clínicas de Carazinho é uma entidade privada filantrópica, sem fins lucrativos. Nossa proposta não pretende retirar a instituição de sua sede nem transferir seu patrimônio. O CNPJ identifica a entidade, mas não comprova, por si só, a titularidade do imóvel. Busca-se estudar exclusivamente a organização da gestão dos serviços vinculados ao SUS, respeitando os direitos patrimoniais e os contratos existentes.</p>
           <p>O que estamos pedindo é <b>JUSTIÇA com o dinheiro público:</b></p>
@@ -296,7 +296,7 @@ function App() {
 
       <section className="delivery-note"><div className="delivery-icon">✉</div><div><h3>Destinatários desta mobilização</h3><p>Este abaixo-assinado será encaminhado ao <b>Prefeito de Carazinho, à Câmara de Vereadores, à Secretaria Municipal de Saúde e ao Ministério Público de Carazinho</b>, para conhecimento, análise e providências dentro das respectivas competências legais.</p></div></section>
     </main>
-    <footer><a className="brand footer-brand" href="#inicio"><span className="brand-mark">+</span><span>CARAZINHO <b>PELO SEU HOSPITAL</b></span></a><p>Uma iniciativa de mobilização cidadã. A saúde é um direito de todos.</p><div className="footer-links"><a href="#proposta">A proposta</a><a href="#assinar">Assinar</a><a href="#privacidade" onClick={e=>{e.preventDefault();document.getElementById('privacy-modal').showModal()}}>Privacidade</a></div><dialog id="privacy-modal" className="privacy-modal"><button className="modal-close" onClick={()=>document.getElementById('privacy-modal').close()}>×</button><h2>Aviso de privacidade</h2><p>Este abaixo-assinado solicita nome completo, telefone com DDD e bairro. O telefone é transformado em um código criptográfico para ajudar a impedir assinaturas duplicadas; o número original não é guardado no banco de dados. O bairro é usado para registro da participação comunitária e não é exibido publicamente. A lista pública exibe somente o nome quando houver autorização expressa, validada também no servidor e registrada com data e versão do aviso de consentimento. O sistema não realiza confirmação de identidade por SMS; o telefone é utilizado apenas para gerar um código criptográfico que ajuda a impedir registros duplicados.</p><p>Os dados são utilizados para registrar e contabilizar o apoio a esta mobilização. Você pode solicitar correção ou exclusão dos seus dados ao responsável pela mobilização. Para que esse direito possa ser exercido de forma prática, o responsável deverá divulgar neste site um endereço de contato específico para receber essas solicitações antes de ampliar a divulgação da campanha. A publicação do nome depende do consentimento assinalado no formulário.</p><button className="submit-btn" onClick={()=>document.getElementById('privacy-modal').close()}>Fechar</button></dialog><div className="copyright">© {new Date().getFullYear()} · Carazinho, Rio Grande do Sul</div></footer>
+    <footer><a className="brand footer-brand" href="#inicio"><span className="brand-mark">+</span><span>POVO DE CARAZINHO <b>PELA SAÚDE PÚBLICA</b></span></a><p>Uma iniciativa de mobilização cidadã. A saúde é um direito de todos.</p><div className="footer-links"><a href="#proposta">A proposta</a><a href="#assinar">Assinar</a><a href="#privacidade" onClick={e=>{e.preventDefault();document.getElementById('privacy-modal').showModal()}}>Privacidade</a></div><dialog id="privacy-modal" className="privacy-modal"><button className="modal-close" onClick={()=>document.getElementById('privacy-modal').close()}>×</button><h2>Aviso de privacidade</h2><p>Este abaixo-assinado solicita nome completo, telefone com DDD e bairro. O telefone é transformado em um código criptográfico para ajudar a impedir assinaturas duplicadas; o número original não é guardado no banco de dados. O bairro é usado para registro da participação comunitária e não é exibido publicamente. A lista pública exibe somente o nome quando houver autorização expressa, validada também no servidor e registrada com data e versão do aviso de consentimento. O sistema não realiza confirmação de identidade por SMS; o telefone é utilizado apenas para gerar um código criptográfico que ajuda a impedir registros duplicados.</p><p>Os dados são utilizados para registrar e contabilizar o apoio a esta mobilização. Você pode solicitar correção ou exclusão dos seus dados ao responsável pela mobilização. Para que esse direito possa ser exercido de forma prática, o responsável deverá divulgar neste site um endereço de contato específico para receber essas solicitações antes de ampliar a divulgação da campanha. A publicação do nome depende do consentimento assinalado no formulário.</p><button className="submit-btn" onClick={()=>document.getElementById('privacy-modal').close()}>Fechar</button></dialog><div className="copyright">© {new Date().getFullYear()} · Carazinho, Rio Grande do Sul</div></footer>
   </div>;
 }
 createRoot(document.getElementById('root')).render(<App />);

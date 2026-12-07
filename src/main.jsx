@@ -132,6 +132,21 @@ function App() {
           <article><span className="item-icon">04</span><div><h3>CONSELHO GESTOR COM O POVO</h3><p>Criação de um Conselho Gestor Misto, com representantes da Prefeitura, da entidade responsável pela gestão do SUS, do HCC, do Conselho Municipal de Saúde e da comunidade — incluindo organizações da sociedade civil e usuários — para acompanhar periodicamente receitas, despesas, atendimento e critérios transparentes de utilização de leitos e centro cirúrgico, respeitadas as competências legais de cada órgão.</p></div></article>
           <article><span className="item-icon">05</span><div><h3>TRANSPARÊNCIA TOTAL</h3><p>Publicação mensal, em meio eletrônico, das receitas públicas destinadas aos serviços do SUS, das receitas dos atendimentos particulares e convênios e das despesas correspondentes, observadas as regras de sigilo e proteção de dados.</p></div></article>
         </div>
+        <div className="history-context old-hospital-context">
+          <h3>RECUPERAÇÃO DO ANTIGO HOSPITAL OPERÁRIO E AMPLIAÇÃO DA ESTRUTURA DE SAÚDE PÚBLICA</h3>
+          <p>Solicitamos que o Poder Público Municipal realize um levantamento completo da situação jurídica, patrimonial e estrutural do prédio do antigo Hospital Operário de Carazinho, atualmente em estado de abandono e deterioração, para avaliar sua recuperação e possível destinação à prestação de serviços públicos de saúde.</p>
+          <p>Defendemos que esse espaço, que faz parte da história da saúde de Carazinho, possa voltar a servir à população, contribuindo para ampliar o acesso a consultas, exames, atendimentos especializados, serviços de reabilitação ou outras atividades de saúde que sejam identificadas como necessárias ao município.</p>
+          <p><b>Para isso, solicitamos:</b></p>
+          <ul>
+            <li>Esclarecimento oficial sobre a propriedade do imóvel e sua atual situação jurídica e administrativa;</li>
+            <li>Avaliação técnica das condições estruturais do prédio e dos custos necessários à sua recuperação;</li>
+            <li>Estudo de viabilidade para transformar o espaço em uma unidade de atendimento ou centro público de serviços de saúde;</li>
+            <li>Busca de recursos financeiros junto ao Governo Federal, ao Ministério da Saúde, ao Governo do Estado e ao Município, inclusive por programas e investimentos do SUS, desde que atendidos os requisitos legais;</li>
+            <li>Apresentação pública do projeto, dos custos estimados, das fontes de recursos e da futura forma de administração da unidade.</li>
+          </ul>
+          <p>Não podemos aceitar que uma estrutura historicamente ligada à saúde da população continue se deteriorando sem que sejam avaliadas alternativas para devolvê-la à comunidade.</p>
+          <p><b>O patrimônio e os espaços públicos devem estar a serviço das necessidades da população, especialmente quando se trata de saúde.</b></p>
+        </div>
         <div className="law-context">
           <h3>UMA LEGISLAÇÃO QUE CARAZINHO JÁ POSSUI</h3>
           <p>Carazinho já possui a <b>Lei Municipal nº 8.345, de 18 de abril de 2018</b>, originada do Projeto de Lei <b>PL 019/18</b>, de autoria do <b>Poder Executivo Municipal</b>, durante a administração do então prefeito <b>Milton Schmitz</b>.</p>

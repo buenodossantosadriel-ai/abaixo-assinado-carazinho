@@ -89,7 +89,7 @@ function App() {
           <div className="eyebrow"><span className="pulse"></span> MOBILIZAÇÃO CIDADÃ · CARAZINHO/RS</div>
           <h1>O hospital é de todos.<br/><em>A participação também.</em></h1>
           <p>Queremos transparência, responsabilidade e uma gestão hospitalar que escute a comunidade de Carazinho.</p>
-          <div className="hero-actions"><a className="primary-btn" href="#assinar">✍️ Quero assinar <span>→</span></a><a className="cover-text-link" href="#proposta">Conheça a proposta ↓</a></div>
+          <div className="hero-actions"><a className="primary-btn" href="#assinar">✍️ Quero assinar <span>→</span></a><a className="primary-btn" href="/relatos" style={{background:'#fff',color:'#176c4b'}}>💬 Relatar meu atendimento <span>→</span></a><a className="cover-text-link" href="#proposta">Conheça a proposta ↓</a></div>
           <div className="trust-line"><span>✓</span> Seu telefone não será exibido publicamente.</div>
         </div>
         <div className="cover-label">CARAZINHO · RIO GRANDE DO SUL</div>

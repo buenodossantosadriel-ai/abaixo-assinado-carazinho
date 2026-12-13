@@ -94,11 +94,11 @@
   };
 
   var PERGUNTAS_FREQUENTES = [
-    'O que é a mobilização?',
-    'Como assino o abaixo-assinado?',
-    'Como relato meu atendimento?',
-    'Meu relato é anônimo?',
-    'Quais são os canais oficiais?'
+    ['Mobilização', 'O que é a mobilização?'],
+    ['Assinar', 'Como assino o abaixo-assinado?'],
+    ['Relatar', 'Como relato meu atendimento?'],
+    ['Anônimo?', 'Meu relato é anônimo?'],
+    ['Canais oficiais', 'Quais são os canais oficiais?']
   ];
 
   function normalizar(texto) {
@@ -200,8 +200,9 @@
     }, 350);
   }
 
-  PERGUNTAS_FREQUENTES.forEach(function (pergunta) {
-    var chip = el('button', 'desperta-chip', pergunta);
+  PERGUNTAS_FREQUENTES.forEach(function (item) {
+    var pergunta = item[1];
+    var chip = el('button', 'desperta-chip', item[0]);
     chip.type = 'button';
     chip.addEventListener('click', function () { perguntar(pergunta); });
     chips.appendChild(chip);

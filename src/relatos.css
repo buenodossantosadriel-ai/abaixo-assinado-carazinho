@@ -63,3 +63,21 @@ footer p{color:#87958c;font-size:12px;margin:0}
   .info-grid{grid-template-columns:1fr}
   footer{padding:26px 18px}
 }
+.public-reports{margin-top:54px}
+.public-reports h2{font:800 clamp(26px,4vw,36px)/1.15 Manrope,sans-serif;letter-spacing:-.04em;margin:16px 0 12px}
+.public-intro{color:#64766e;line-height:1.7;font-size:14px;max-width:680px;margin:0 0 20px}
+.filter-choices{margin-bottom:22px}
+.muted{color:#718178}
+.empty-state{padding:30px;border:1px dashed #cbd9ce;border-radius:13px;color:#718178;text-align:center;line-height:1.7;background:#fff}
+.report-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.report-card{background:#fff;border:1px solid #e7ece5;border-radius:14px;padding:20px;box-shadow:0 10px 30px #183d2b08}
+.report-meta{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:13px}
+.report-meta span{font-size:11px;font-weight:700;color:#54685d;background:#eef4ee;border-radius:999px;padding:6px 10px}
+.report-meta .rating{color:#fff;background:#7a8a80}
+.report-meta .rating-muito_bom,.report-meta .rating-bom{background:#218451}
+.report-meta .rating-regular{background:#c08a2d}
+.report-meta .rating-ruim,.report-meta .rating-muito_ruim{background:#b14a35}
+.report-card p{font-size:14px;line-height:1.75;color:#3d5548;margin:0;overflow-wrap:anywhere}
+.report-themes{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.report-themes span{font-size:10px;font-weight:800;letter-spacing:.04em;color:#267b55;background:#e3f1e6;border-radius:999px;padding:5px 9px}
+@media(max-width:760px){.report-grid{grid-template-columns:1fr}}

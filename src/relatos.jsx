@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { createClient } from '@supabase/supabase-js';
 import './relatos.css';
@@ -47,6 +47,76 @@ const THEMES = [
   'Respeito no atendimento',
   'Outro',
 ];
+
+const labelOf = (options, value) => (options.find(([v]) => v === value) || [])[1] || value;
+
+function PublicReports() {
+  const [reports, setReports] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [sectorFilter, setSectorFilter] = useState('');
+
+  useEffect(() => {
+    async function load() {
+      if (!supabase) { setLoading(false); return; }
+      const { data, error } = await supabase
+        .from('care_reports_public')
+        .select('id, rating, sector, period, wait_time, themes, report, neighborhood, created_at')
+        .order('created_at', { ascending: false })
+        .limit(60);
+      if (!error) setReports(data || []);
+      setLoading(false);
+    }
+    load();
+  }, []);
+
+  const visible = sectorFilter ? reports.filter((r) => r.sector === sectorFilter) : reports;
+
+  return (
+    <section className="public-reports" id="relatos-da-populacao">
+      <div className="eyebrow"><span className="pulse"></span> RELATOS DA POPULAÇÃO</div>
+      <h2>O que Carazinho está contando</h2>
+      <p className="public-intro">
+        Relatos aprovados pela mobilização, publicados sem nome e sem telefone.
+        Experiências individuais não comprovam, sozinhas, falhas da instituição:
+        elas mostram o que a população vive e o que precisa ser apurado.
+      </p>
+      <div className="choices filter-choices">
+        <button type="button" className={sectorFilter === '' ? 'choice selected' : 'choice'} onClick={() => setSectorFilter('')}>Todos os setores</button>
+        {SECTORS.map(([v, label]) => (
+          <button key={v} type="button" className={sectorFilter === v ? 'choice selected' : 'choice'} onClick={() => setSectorFilter(v)}>{label}</button>
+        ))}
+      </div>
+      {loading ? (
+        <p className="muted">Carregando relatos...</p>
+      ) : visible.length === 0 ? (
+        <div className="empty-state">
+          Ainda não há relatos aprovados para mostrar aqui. O seu pode ser o primeiro a
+          ajudar Carazinho a enxergar o atendimento com os olhos da população. 💚
+        </div>
+      ) : (
+        <div className="report-grid">
+          {visible.map((r) => (
+            <article className="report-card" key={r.id}>
+              <div className="report-meta">
+                <span className={'rating rating-' + r.rating}>{labelOf(RATINGS, r.rating)}</span>
+                <span>{labelOf(SECTORS, r.sector)}</span>
+                <span>{labelOf(PERIODS, r.period)}</span>
+                {r.wait_time && <span>Espera: {labelOf(WAITS, r.wait_time).toLowerCase()}</span>}
+                {r.neighborhood && <span>Bairro {r.neighborhood}</span>}
+              </div>
+              <p>{r.report}</p>
+              {r.themes && r.themes.length > 0 && (
+                <div className="report-themes">
+                  {r.themes.map((t) => <span key={t}>{t}</span>)}
+                </div>
+              )}
+            </article>
+          ))}
+        </div>
+      )}
+    </section>
+  );
+}
 
 function ChoiceGroup({ legend, options, value, onChange }) {
   return (
@@ -265,6 +335,8 @@ function App() {
             </small>
           </form>
         )}
+
+        <PublicReports />
 
         <section className="info-grid">
           <article>

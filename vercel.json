@@ -1,1 +1,1 @@
-{"rewrites":[{"destination":"/relatos.html","source":"/relatos"}]}
+{"rewrites":[{"destination":"/relatos.html","source":"/relatos"}],"functions":{"api/campaign-chat.js":{"maxDuration":30}}}

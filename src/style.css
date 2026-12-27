@@ -140,3 +140,65 @@
  .sign-form>label:not(.consent){font-size:14px}
  .consent{font-size:13px}
 }
+
+/* Leitura concisa: resumo móvel, com o manifesto anterior acessível por inteiro. */
+.hero-cover{min-height:500px}
+.hero-cover-content{padding-block:55px}
+.proposal.section{padding-top:48px;padding-bottom:44px}
+.proposal-summary{max-width:920px}
+.proposal-summary>h2{margin:9px 0 12px}
+.summary-lead{font-size:clamp(16px,2.3vw,19px);line-height:1.55;color:#4e6658;margin:0 0 21px}
+.summary-guarantee{border-left:4px solid #258457;background:#e6f2e8;padding:15px 18px;border-radius:0 10px 10px 0;color:#175c40}
+.summary-guarantee strong{font:800 17px/1.35 Manrope,sans-serif}
+.summary-guarantee p{font-size:15px;line-height:1.55;margin:6px 0 0;color:#335e4a}
+.summary-proposals{counter-reset:proposal;margin:19px 0 14px;padding:0;list-style:none;display:grid}
+.summary-proposals li{counter-increment:proposal;position:relative;padding:14px 0 14px 49px;border-bottom:1px solid #e2e9e2}
+.summary-proposals li::before{content:counter(proposal,decimal-leading-zero);position:absolute;left:0;top:14px;width:35px;height:35px;background:#e3f1e6;color:#1b6949;border-radius:9px;display:grid;place-items:center;font:800 12px Manrope,sans-serif}
+.summary-proposals h3{font:800 16px/1.35 Manrope,sans-serif;color:#18352d;margin:0 0 5px}
+.summary-proposals p,.summary-note{font-size:15px;line-height:1.55;color:#4e6658;margin:0}
+.summary-note{background:#f3f6f2;padding:12px 15px;border-radius:9px;margin:14px 0}
+.summary-document{border:1px solid #dce8dd;background:#fff;padding:14px 15px;border-radius:10px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.summary-document strong,.summary-document small{display:block}
+.summary-document strong{font-size:14px;color:#18352d}
+.summary-document small{font-size:12px;line-height:1.4;color:#51685b;margin-top:4px}
+.summary-document a,.summary-secondary{font-weight:800;color:#176c4b;line-height:1.4;text-decoration:underline;text-underline-offset:3px}
+.summary-document a{font-size:13px;text-align:right}
+.summary-actions{display:flex;align-items:center;flex-wrap:wrap;gap:14px;margin:19px 0}
+.summary-actions .primary-btn{display:inline-flex;align-items:center;gap:15px}
+.summary-secondary{font-size:13px}
+.manifesto-integral{border:1px solid #dce8dd;border-radius:12px;background:#fff}
+.manifesto-integral>summary{list-style:none;display:flex;align-items:center;gap:12px;padding:15px 18px;cursor:pointer;color:#1b6949}
+.manifesto-integral>summary::-webkit-details-marker{display:none}
+.manifesto-integral>summary::after{content:'+';font-size:24px;line-height:1;margin-left:auto;flex-shrink:0}
+.manifesto-integral[open]>summary::after{content:'−'}
+.manifesto-integral>summary strong,.manifesto-integral>summary small{display:block}
+.manifesto-integral>summary strong{font:800 15px/1.35 Manrope,sans-serif}
+.manifesto-integral>summary small{font-size:12px;line-height:1.45;color:#51685b;margin-top:5px}
+.manifesto-integral>summary:focus-visible{outline:3px solid #2d9565;outline-offset:3px;border-radius:12px}
+.manifesto-integral-body{padding:0 18px 18px;border-top:1px solid #e2e9e2}
+.summary-ai{font-size:12px;line-height:1.5;color:#51685b;margin:12px 0 0}
+.petition.section{padding-top:38px}
+@media(max-width:760px){
+  .hero-cover{min-height:0}
+  .hero-cover-content{padding:30px 18px 34px}
+  .hero-cover h1{font-size:32px;margin:15px 0 12px}
+  .hero-cover .hero-actions{gap:11px}
+  .progress-section{padding:23px 20px}
+  .proposal.section{padding:30px 19px}
+  .proposal-summary>h2{font-size:27px}
+  .summary-proposals li{padding-left:44px}
+  .summary-proposals p,.summary-note,.summary-guarantee p{font-size:15px}
+  .summary-document{align-items:flex-start}
+  .summary-document a{max-width:45%}
+  .manifesto-integral>summary{padding:13px}
+  .manifesto-integral-body{padding:0 10px 12px}
+  .petition.section{padding-top:27px}
+}
+@media print{
+  .summary-lead,.proposal-summary>h2,.summary-guarantee,.summary-proposals,.summary-note,.summary-document,.summary-actions,.summary-ai,.manifesto-integral>summary,.campanha-botao,.campanha-painel{display:none!important}
+  .manifesto-integral,.manifesto-integral-body{border:0;padding:0;background:#fff}
+  .manifesto-integral{display:block}
+  .manifesto-integral-body{display:block}
+  .manifesto-closing{background:#fff;color:#18352d;border:1px solid #ddd}
+  .manifesto-closing h2,.manifesto-closing h2 em,.manifesto-closing p,.manifesto-closing>b{color:#18352d}
+}

@@ -16,6 +16,40 @@ function formatPhone(value) {
   if (digits.length <= 7) return `(${digits.slice(0,2)}) ${digits.slice(2)}`;
   return `(${digits.slice(0,2)}) ${digits.slice(2,7)}-${digits.slice(7)}`;
 }
+
+const REPORT_RATINGS=[['muito_bom','Muito bom'],['bom','Bom'],['regular','Regular'],['ruim','Ruim'],['muito_ruim','Muito ruim']];
+const REPORT_SECTORS=[['emergencia','Emergência'],['internacao','Internação'],['maternidade','Maternidade'],['cirurgia','Cirurgia'],['exames','Exames'],['ambulatorio','Ambulatório / consultas'],['uti','UTI'],['outro','Outro setor']];
+const REPORT_PERIODS=[['ultimos_30_dias','Nos últimos 30 dias'],['ultimos_6_meses','Nos últimos 6 meses'],['ultimo_ano','No último ano'],['mais_de_1_ano','Há mais de 1 ano']];
+const REPORT_WAITS=[['ate_1h','Até 1 hora'],['1_3h','De 1 a 3 horas'],['3_6h','De 3 a 6 horas'],['mais_6h','Mais de 6 horas'],['nao_se_aplica','Não se aplica']];
+const reportLabel=(options,value)=>(options.find(([v])=>v===value)||[])[1]||value;
+
+function PublicReports(){
+  const [reports,setReports]=useState([]);
+  const [loadingReports,setLoadingReports]=useState(true);
+  const [sectorFilter,setSectorFilter]=useState('');
+  useEffect(()=>{
+    async function load(){
+      if(!supabase){setLoadingReports(false);return;}
+      const {data,error}=await supabase.from('care_reports_public').select('id, rating, sector, period, wait_time, themes, report, neighborhood, created_at').order('created_at',{ascending:false}).limit(60);
+      if(!error)setReports(data||[]);
+      setLoadingReports(false);
+    }
+    load();
+  },[]);
+  const visible=sectorFilter?reports.filter(r=>r.sector===sectorFilter):reports;
+  return <section className="public-reports section" id="relatos-da-populacao">
+    <div className="eyebrow"><span className="pulse"></span> RELATOS DA POPULAÇÃO</div>
+    <h2>O que Carazinho está contando</h2>
+    <p className="public-intro">Relatos aprovados pela mobilização, publicados sem nome e sem telefone. Experiências individuais não comprovam, sozinhas, falhas da instituição: elas mostram o que a população vive e o que precisa ser apurado.</p>
+    <div className="choices filter-choices">
+      <button type="button" className={sectorFilter===''?'choice selected':'choice'} onClick={()=>setSectorFilter('')}>Todos os setores</button>
+      {REPORT_SECTORS.map(([v,label])=><button key={v} type="button" className={sectorFilter===v?'choice selected':'choice'} onClick={()=>setSectorFilter(v)}>{label}</button>)}
+    </div>
+    {loadingReports?<p className="muted">Carregando relatos...</p>:visible.length===0?<div className="empty-state">Ainda não há relatos aprovados para mostrar aqui. O seu pode ser o primeiro a ajudar Carazinho a enxergar o atendimento com os olhos da população. 💚</div>:<div className="report-grid">{visible.map(r=><article className="report-card" key={r.id}><div className="report-meta"><span className={'rating rating-'+r.rating}>{reportLabel(REPORT_RATINGS,r.rating)}</span><span>{reportLabel(REPORT_SECTORS,r.sector)}</span><span>{reportLabel(REPORT_PERIODS,r.period)}</span>{r.wait_time&&<span>Espera: {reportLabel(REPORT_WAITS,r.wait_time).toLowerCase()}</span>}{r.neighborhood&&<span>Bairro {r.neighborhood}</span>}</div><p>{r.report}</p>{r.themes&&r.themes.length>0&&<div className="report-themes">{r.themes.map(t=><span key={t}>{t}</span>)}</div>}</article>)}</div>}
+    <p className="public-reports-cta"><a className="primary-btn" href="/relatos">💬 Relatar meu atendimento <span>→</span></a></p>
+  </section>;
+}
+
 function App() {
   const [signers, setSigners] = useState([]);
   const [name, setName] = useState('');
@@ -169,6 +203,7 @@ function App() {
       <section className="share-banner"><div><span className="section-kicker">A MOBILIZAÇÃO PRECISA DE VOCÊ</span><h2>Compartilhe. Convide. Fortaleça.</h2><p>Quanto mais pessoas participarem, mais forte será o pedido por transparência e melhorias.</p></div><a href={'https://wa.me/?text='+encodeURIComponent(shareText+' '+(typeof window!=='undefined'?window.location.href:''))} target="_blank" rel="noreferrer" className="whatsapp-btn">Compartilhar no WhatsApp ↗</a></section>
 
       <section className="delivery-note"><div className="delivery-icon">✉</div><div><h3>Destinatários desta mobilização</h3><p>Este abaixo-assinado será encaminhado ao <b>Prefeito de Carazinho, à Câmara de Vereadores, à Secretaria Municipal de Saúde e ao Ministério Público de Carazinho</b>, para conhecimento, análise e providências dentro das respectivas competências legais.</p></div></section>
+      <PublicReports />
     </main>
     <footer><a className="brand footer-brand" href="#inicio"><span className="brand-mark">+</span><span>POVO DE CARAZINHO <b>PELA SAÚDE PÚBLICA</b></span></a><p>Uma iniciativa de mobilização cidadã. A saúde é um direito de todos.</p><div className="footer-links"><a href="#proposta">A proposta</a><a href="#assinar">Assinar</a><a href="#privacidade" onClick={e=>{e.preventDefault();document.getElementById('privacy-modal').showModal()}}>Privacidade</a></div><dialog id="privacy-modal" className="privacy-modal"><button className="modal-close" onClick={()=>document.getElementById('privacy-modal').close()}>×</button><h2>Aviso de privacidade</h2><p>Este abaixo-assinado solicita nome completo, telefone com DDD e bairro. O telefone é transformado em um código criptográfico para ajudar a impedir assinaturas duplicadas; o número original não é guardado no banco de dados. O bairro é usado para registro da participação comunitária e não é exibido publicamente. A lista pública exibe somente o nome quando houver autorização expressa, validada também no servidor e registrada com data e versão do aviso de consentimento. O sistema não realiza confirmação de identidade por SMS; o telefone é utilizado apenas para gerar um código criptográfico que ajuda a impedir registros duplicados.</p><p>Os dados são utilizados para registrar e contabilizar o apoio a esta mobilização. Você pode solicitar correção ou exclusão dos seus dados ao responsável pela mobilização. Para que esse direito possa ser exercido de forma prática, o responsável deverá divulgar neste site um endereço de contato específico para receber essas solicitações antes de ampliar a divulgação da campanha. A publicação do nome depende do consentimento assinalado no formulário.</p><button className="submit-btn" onClick={()=>document.getElementById('privacy-modal').close()}>Fechar</button></dialog><div className="copyright">© {new Date().getFullYear()} · Carazinho, Rio Grande do Sul</div></footer>
   </div>;

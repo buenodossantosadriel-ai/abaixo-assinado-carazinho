@@ -202,3 +202,26 @@
   .manifesto-closing{background:#fff;color:#18352d;border:1px solid #ddd}
   .manifesto-closing h2,.manifesto-closing h2 em,.manifesto-closing p,.manifesto-closing>b{color:#18352d}
 }
+
+/* Relatos aprovados no final da página principal (mesmo visual de /relatos) */
+.public-reports{padding-top:20px}
+.public-reports h2{font:800 clamp(26px,4vw,36px)/1.15 Manrope,sans-serif;letter-spacing:-.04em;margin:16px 0 12px}
+.public-intro{color:#64766e;line-height:1.7;font-size:15px;max-width:680px;margin:0 0 20px}
+.choices{display:flex;flex-wrap:wrap;gap:9px}
+.filter-choices{margin-bottom:22px}
+.choice{border:1px solid #dfe7df;background:#fbfcfa;color:#335146;border-radius:999px;padding:11px 16px;font-size:13px;font-weight:700;cursor:pointer}
+.choice:hover{border-color:#55a57a}
+.choice.selected{background:#176c4b;border-color:#176c4b;color:#fff}
+.report-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.report-card{background:#fff;border:1px solid #e7ece5;border-radius:14px;padding:20px;box-shadow:0 10px 30px #183d2b08}
+.report-meta{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:13px}
+.report-meta span{font-size:11px;font-weight:700;color:#54685d;background:#eef4ee;border-radius:999px;padding:6px 10px}
+.report-meta .rating{color:#fff;background:#7a8a80}
+.report-meta .rating-muito_bom,.report-meta .rating-bom{background:#218451}
+.report-meta .rating-regular{background:#c08a2d}
+.report-meta .rating-ruim,.report-meta .rating-muito_ruim{background:#b14a35}
+.report-card p{font-size:15px;line-height:1.75;color:#3d5548;margin:0;overflow-wrap:anywhere}
+.report-themes{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.report-themes span{font-size:10px;font-weight:800;letter-spacing:.04em;color:#267b55;background:#e3f1e6;border-radius:999px;padding:5px 9px}
+.public-reports-cta{margin:26px 0 0}
+@media(max-width:760px){.report-grid{grid-template-columns:1fr}}
